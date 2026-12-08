@@ -2,19 +2,19 @@
 
 **Create once. Reach everywhere.**
 
-GlintReach is your campaign planning, content creation, social publishing, conversation attribution, and analytics workspace built directly into Chatwoot. It lets your team plan campaigns, draft and approve posts, publish to connected social profiles, see which campaigns drive Chatwoot enquiries, and measure real outcomes—all in one place.
+GlintReach is your campaign planning, content creation, social publishing, conversation attribution, and analytics workspace built directly into Chatwoot. This manual reflects the live GlintReach interface across all seven modules and the Chatwoot Inbox integration.
 
 ---
 
 ## Table of Contents
 
 1. [Roles and Permissions](#1-roles-and-permissions)
-2. [Navigating GlintReach](#2-navigating-glintreach)
+2. [Navigating GlintReach (Overview)](#2-navigating-glintreach-overview)
 3. [Setting Up Your Brand Profile](#3-setting-up-your-brand-profile)
-4. [Connecting Social Accounts](#4-connecting-social-accounts)
+4. [Connecting Social Accounts & Conversation Sync](#4-connecting-social-accounts--conversation-sync)
 5. [Creating Campaigns and Tracked Links](#5-creating-campaigns-and-tracked-links)
 6. [Creating Content in Content Studio](#6-creating-content-in-content-studio)
-7. [Reviewing, Approving, and Scheduling Posts](#7-reviewing-approving-and-scheduling-posts)
+7. [Reviewing, Approving, and Scheduling Posts (Calendar)](#7-reviewing-approving-and-scheduling-posts-calendar)
 8. [Managing Campaign Enquiries in Your Chatwoot Inbox](#8-managing-campaign-enquiries-in-your-chatwoot-inbox)
 9. [Measuring Results in Analytics](#9-measuring-results-in-analytics)
 10. [Troubleshooting and FAQ](#10-troubleshooting-and-faq)
@@ -23,264 +23,229 @@ GlintReach is your campaign planning, content creation, social publishing, conve
 
 ## 1. Roles and Permissions
 
-GlintReach respects your existing Chatwoot account roles and keeps every account's data strictly isolated:
+GlintReach uses your existing Chatwoot account roles and keeps every account's data strictly isolated:
 
 | Action | Administrator | Agent |
 | --- | :---: | :---: |
 | View Overview, Brand Profile, Campaigns, Content Studio, Calendar, Analytics | Yes | Yes |
-| Edit Brand Profile, Campaigns, Briefs, Assets, and Drafts | Yes | No |
-| Use AI Assistant (Strategy, Plan, Channel Versions, Rewrite) | Yes | No |
+| Create/Edit Brand Profile, Campaigns, Briefs, Assets, and Drafts | Yes | No |
+| Use AI Assistant (Strategy, Plan, Channel Versions, Rewrite, Suggestions) | Yes | No |
 | Submit for Review / Approve / Request Changes / Schedule / Retry Publish | Yes | No |
-| Connect or Disconnect Social Accounts | Yes | No |
+| Connect, Disconnect, or Configure Conversation Sync on Social Accounts | Yes | No |
 | Create or Remove Tracked Links | Yes | No |
-| View Campaign Attribution in Chatwoot Conversations | Yes | Yes |
-| Record Business Outcomes (Qualified Lead, Booked Demo, Conversion) | Yes | Yes |
+| View **Campaign attribution** in Chatwoot Conversations | Yes | Yes |
+| Record Business Outcomes (`Qualified lead`, `Booked demo`, `Conversion`) | Yes | Yes |
 | Export Analytics CSV | Yes | Yes |
 
-> **Two-person approval rule:** To prevent accidental posts, the administrator who submits a post for review cannot approve that same submission. Another administrator must review and approve it.
+> **Two-person approval rule:** The administrator who submits a post for review cannot approve that same submission. Another administrator must review and approve it before it can be scheduled.
 
 ---
 
-## 2. Navigating GlintReach
+## 2. Navigating GlintReach (Overview)
 
-If GlintReach is enabled for your account, click **GlintReach** in the left Chatwoot navigation sidebar. You will see seven modules:
+When GlintReach is enabled for your account, click **GlintReach** in the left Chatwoot sidebar.
 
-1. **Overview** — Quick summary and entry point to all modules.
-2. **Brand Profile** — Your brand identity, audience, voice, messaging guidelines, prohibited claims, and approved calls to action (CTAs).
-3. **Campaigns** — List, search, filter, and create campaigns.
-4. **Content Studio** — Edit campaign briefs, generate content with AI, upload images, and craft channel-specific posts.
-5. **Calendar** — View scheduled and published posts (Month, Week, Day, or List view) and review pending approvals.
-6. **Social Accounts** — Connect social profiles and inspect provider posting limits.
-7. **Analytics** — Review verified social metrics, Chatwoot conversation engagement, and recorded business outcomes, or export CSV reports.
+The **Overview** page (`/glint-reach/overview`) displays **Available** cards with **Open** links to every module (also accessible directly from the left sidebar):
+
+1. **Brand Profile** — Describe your brand, audience, voice, and claims to avoid.
+2. **Campaigns** — Plan campaigns and track them from draft to publish.
+3. **Content Studio** — Create and refine posts for each channel.
+4. **Calendar** — See scheduled and published posts over time and review pending approvals.
+5. **Social Accounts** — Connect the social profiles you publish to and configure conversation sync.
+6. **Analytics** — Measure how campaigns perform and what they bring in.
 
 ---
 
 ## 3. Setting Up Your Brand Profile
 
-Before creating campaigns, fill out your **Brand Profile** so every manual or AI-assisted draft matches your voice and follows your compliance rules.
+Go to **GlintReach → Brand Profile**. If none exists yet, click **Create brand profile** (or **Edit** to update an existing profile).
 
-1. Go to **GlintReach → Brand Profile**.
-2. Click **Create brand profile** (or **Edit** to update an existing one).
-3. Fill in the four sections:
-   - **Brand**: Brand name and Website (stored for reference only—GlintReach never crawls external URLs).
-   - **About**: Brand description and Products and services.
-   - **Audience and market**: Target audience, Geographic market, and Preferred languages.
-   - **Voice and messaging**:
-     - **Voice and tone** (e.g., *"Friendly, confident, no jargon"*).
-     - **Messaging guidelines** (rules every post should follow).
-     - **Prohibited claims** (claims that must never appear in content).
-     - **Approved calls to action** (type a CTA and press **Enter**).
-4. Click **Save**.
+Complete the four sections and click **Save**:
+
+1. **Brand**
+   - **Brand name \*** *(required)*
+   - **Website** *(optional; saved for reference only—GlintReach never visits external URLs)*
+2. **About**
+   - **Description** *(up to 5,000 characters)*
+   - **Products and services** *(up to 5,000 characters)*
+3. **Audience and market**
+   - **Target audience** *(up to 5,000 characters)*
+   - **Geographic market** *(up to 5,000 characters)*
+   - **Preferred languages** *(select from the **Add a language** dropdown)*
+4. **Voice and messaging**
+   - **Voice and tone** *(up to 5,000 characters — e.g., "Friendly, confident, no jargon")*
+   - **Messaging guidelines** *(up to 5,000 characters)*
+   - **Prohibited claims** *(up to 5,000 characters — claims that must never be made)*
+   - **Approved calls to action** *(add up to 20 short calls to action; type and press **Enter**)*
 
 ---
 
-## 4. Connecting Social Accounts
+## 4. Connecting Social Accounts & Conversation Sync
 
-To publish scheduled posts directly to a social network, an administrator must connect an eligible profile.
+Go to **GlintReach → Social Accounts**.
 
-### Connecting LinkedIn
-1. Go to **GlintReach → Social Accounts**.
-2. Review **Supported providers** to see whether setup is **Ready**, along with provider limits (post types, text limit, max images per post, and token lifetime).
-3. Click **Connect LinkedIn**.
-4. Sign in to LinkedIn and approve all requested permissions.
-5. Once redirected back to Chatwoot, your profile appears under **Connected accounts** with status **Connected** and its granted permissions.
+### Supported Providers & Limits
+Under **Supported providers**, inspect each provider's readiness badge (**Ready** or **Setup required**) and publishing limits:
+- **LinkedIn**:
+  - **Post types:** `text, image`
+  - **Text limit:** `3000 characters`
+  - **Images:** `Up to 1 per post`
+  - **Connection lasts:** `~60 days (reconnect required)`
 
-### Connection Statuses & Maintenance
-- **Connected / Expires in X days**: Ready for publishing. LinkedIn tokens expire after roughly **60 days**—click **Reconnect** before expiry so scheduled posts are not interrupted.
-- **Expired — reconnect required**: Token has expired; click **Reconnect** to re-authorize.
-- **Missing permissions**: Required posting permissions were not granted during sign-in; click **Reconnect** and approve all requested permissions.
-- **Disconnect**: Click **Disconnect** to revoke and remove stored tokens. Scheduled posts targeting that account will not publish until reconnected.
+> **Setup notice:** If **Setup required** is shown (for example, missing `ACTIVE_RECORD_ENCRYPTION_*` keys or OAuth client credentials), the **Connect LinkedIn** button stays disabled until an installation administrator completes setup.
+
+### Connecting, Reconnecting, and Disconnecting
+1. Click **Connect LinkedIn**, sign in, and approve all requested permissions.
+2. Your profile appears under **Connected accounts** with its status badge (**Connected**, **Expires in X days**, **Expired — reconnect required**, **Missing permissions**, or **Disconnected**) and granted scopes.
+3. Click **Reconnect** before the ~60-day token expires so scheduled posts continue uninterrupted.
+4. Click **Disconnect** to revoke and remove stored tokens (scheduled posts for that account will not publish until reconnected).
 
 ### Enabling Conversation Sync (Direct Comment Pulling)
-Each connected social account card displays a **Conversation sync** section:
-1. Click **Enable conversation sync** to automatically provision a linked Chatwoot inbox for that account (e.g., `GlintReach · LinkedIn (<Account Name>)`).
+Each connected account card includes a **Conversation sync** section:
+1. Click **Enable conversation sync** to automatically provision a linked Chatwoot inbox (e.g., `GlintReach · LinkedIn (<Account Name>)`).
 2. Status indicators:
-   - **Active**: Required API permissions are granted; new post comments sync automatically every 10 minutes (or in real time when webhooks are configured). Click **Sync now** to trigger an immediate pull.
-   - **Waiting for API scopes (`r_organization_social`)**: Sync is enabled, and polling will start automatically as soon as your app receives provider approval and you reconnect with those permissions.
-   - **Off**: Conversation sync is disabled; click **Disable sync** at any time to pause it.
-3. When **write/reply permissions** (e.g., `w_organization_social`) are also granted, outgoing agent replies sent in the linked Chatwoot conversation are posted directly back to the social comment thread.
+   - **Active**: Required provider API scopes (such as LinkedIn `r_organization_social`) are granted; new post comments sync every **10 minutes** (or in real time when webhooks are configured). Click **Sync now** to pull immediately.
+   - **Waiting for API scopes (`r_organization_social`)**: Sync is enabled and will start automatically as soon as platform app approval is granted and you reconnect with those scopes.
+   - **Off**: Sync is paused; click **Disable sync** at any time to turn it off.
+3. When write/reply scopes (e.g., `w_organization_social`) are also granted, outgoing non-private agent replies in the linked Chatwoot conversation are posted directly back to the social comment thread.
 
 ---
 
 ## 5. Creating Campaigns and Tracked Links
 
-Every piece of content belongs to a campaign with a clear brief.
+Go to **GlintReach → Campaigns** to search campaigns (`Search campaigns`), filter by status (`Filter by status` — defaults to **All except archived**, with options `Draft`, `Active`, `Paused`, `Completed`, `Archived`), or create a new campaign.
 
-### Creating a Campaign
-1. Go to **GlintReach → Campaigns** and click **New campaign**.
+### Creating a Campaign Brief
+1. Click **New campaign**.
 2. Fill in the **Campaign brief**:
-   - **Campaign name** (e.g., *"Spring collection launch"*).
-   - **Objective**: `Awareness`, `Engagement`, `Traffic`, `Leads`, or `Sales`.
-   - **Audience**, **Offer**, **Key message**, **Desired action**, **Channels**, optional **Start date** / **End date**, and **Notes**.
-3. Click **Create campaign**.
-4. You can search campaigns by name or filter by status (`Draft`, `Active`, `Paused`, `Completed`, `Archived`).
+   - **Campaign name \*** *(required)*
+   - **Objective \*** *(required: `Awareness`, `Engagement`, `Traffic`, `Leads`, or `Sales`)*
+   - **Audience** *(up to 10,000 characters)*
+   - **Offer** *(up to 5,000 characters)*
+   - **Key message** *(up to 5,000 characters)*
+   - **Desired action** *(e.g., "Visit the store")*
+   - **Channels** *(checkboxes: `Facebook`, `Instagram`, `LinkedIn`, `X`, `TikTok`)*
+   - **Start date (optional)** & **End date (optional)**
+   - **Notes** *(up to 10,000 characters)*
+3. Click **Create campaign**. *(If your Brand Profile is still empty, a reminder banner below the form links straight to **Create brand profile**.)*
 
-> **Note:** Once a campaign is marked **Completed** or **Archived**, its brief is locked and AI generation is turned off to preserve historical accuracy. A campaign must be **Active** for scheduled posts to publish.
+> **Note:** Campaigns marked **Completed** or **Archived** are locked against brief edits and AI generation. A campaign must be **Active** for scheduled posts to publish.
 
 ### Creating Tracked Links (for Attribution)
-Tracked links let you reliably measure which campaigns bring visitors into Chatwoot conversations.
-
-1. Open your campaign and scroll to **Tracked links**.
-2. Enter the **Destination URL** (must start with `http://` or `https://`).
-3. Optionally customize **UTM source**, **UTM medium**, and **UTM campaign**.
-4. Click **Create tracked link**.
-5. Click **Copy** to share the generated short tracking link in your posts, emails, or landing pages. Click counts update automatically as visitors use the link.
+1. Open a campaign and go to **Tracked links**.
+2. Enter the **Destination URL** (must start with `http://` or `https://`) and optional **UTM source**, **UTM medium**, and **UTM campaign**.
+3. Click **Create tracked link**, then click **Copy** to use the short link in your posts or landing pages. Click totals increment automatically.
 
 ---
 
 ## 6. Creating Content in Content Studio
 
-Go to **GlintReach → Content Studio** and choose a campaign.
+Go to **GlintReach → Content Studio** and choose a campaign. *(If no campaigns exist yet, Content Studio displays **No campaigns to work on** with a **New campaign** button.)*
 
 ### Using the AI Assistant (Optional)
-If your installation administrator has configured an AI provider key, the **AI assistant** helps you go from brief to draft without publishing anything automatically:
+When an installation administrator has configured an AI key in **Super Admin → Captain settings**, the **AI assistant** helps draft content from your saved brief and Brand Profile:
+1. Click **Save brief** first (AI always reads the saved brief).
+2. **Generate strategy** — produces Positioning, Key messages, Content pillars, and Channel approach.
+3. **Generate content plan** (or **Add one piece with AI**) — creates planned content pieces.
+4. **Generate channel versions** — drafts tailored versions for your chosen channels.
+5. On any draft channel version, you can also click **Rewrite** (with a custom instruction), **Suggest hashtags and CTAs**, or **Regenerate**.
 
-1. **Save the brief first** — AI always uses the saved brief and Brand Profile.
-2. **Generate strategy**: Creates Positioning, Key messages, Content pillars, and Channel approach.
-3. **Generate content plan** (or **Add one piece with AI**): Creates planned content items based on the strategy.
-4. **Generate channel versions**: Pick one or more channels (e.g., LinkedIn, Facebook, Instagram, X, TikTok) to draft platform-tailored versions.
-5. On any individual channel version, you can also:
-   - Click **Rewrite** and give a short instruction (e.g., *"Make it shorter and more playful"*).
-   - Click **Suggest hashtags and CTAs** and apply suggestions with one click.
-   - Click **Regenerate** to create a fresh draft.
+> **Important:** AI never publishes automatically. Every draft must be reviewed, approved, and scheduled manually.
 
-> **Important:** AI never publishes automatically. Every draft must be reviewed, approved, and scheduled by a human.
-
-### Editing Drafts Manually
-Click **Edit** on any channel version to update:
-- **Post text** (live warnings appear if text exceeds the channel's character limit).
-- **Call to action**.
-- **Hashtags** (type a tag and press **Enter**).
-
-Click **Save** when finished.
-
-### Uploading and Attaching Creative Assets
-1. In the **Assets** section of the campaign, click **Upload image**.
-   - Supported formats: **JPEG, PNG, WebP, or GIF**.
-   - Limits: up to **10 MB**, **200–8192 px** per side.
-2. Click **Alt text** on an uploaded image to add an accessibility description.
-3. You can **Replace** an image or **Remove** it (removing deletes it from storage and detaches it from all channel versions using it).
-4. On any channel version, click **Assets** to open **Choose assets**, select images in the order they should appear, and click **Use selected**.
+### Editing Drafts & Managing Creative Assets
+- Click **Edit** on any channel version to update **Post text** (live warnings appear if you exceed the channel's character or image limit), **Call to action**, and **Hashtags** (type and press **Enter**), then click **Save**.
+- Under **Assets**, click **Upload image** (**JPEG, PNG, WebP, or GIF**, up to **10 MB**, **200–8192 px** per side). Add **Alt text** for accessibility, or **Replace** / **Remove** images.
+- On a channel version, click **Assets** → **Choose assets**, select images in display order, and click **Use selected**.
 
 ---
 
-## 7. Reviewing, Approving, and Scheduling Posts
+## 7. Reviewing, Approving, and Scheduling Posts (Calendar)
 
-GlintReach uses a structured approval workflow so nothing goes live unreviewed.
-
-### Post Lifecycle
+### Post Workflow Lifecycle
 `Draft` → `In review` → `Approved` → `Scheduled` → `Publishing` → `Published`
 
-### Submitting and Reviewing
-1. **Submit**: When a draft is ready, click **Submit for review**. (While in review, editing and AI regeneration are locked; click **Withdraw** to return it to draft.)
-2. **Review**: Another administrator opens the post—either in **Content Studio** or in **GlintReach → Calendar → Approvals** tab—and clicks **Review**:
-   - **Approve**: Locks the approved version so it can be scheduled.
-   - **Request changes**: Requires written **Feedback** so the author knows what to revise, and returns the post to `Changes requested`.
-3. **Reopen**: If an approved or scheduled post needs edits, click **Reopen as draft**. Editing clears the prior approval and requires a fresh review.
+1. **Submit for review**: Locks editing/regeneration while waiting for review (click **Withdraw** to return to draft).
+2. **Review**: Another administrator opens the post in **Content Studio** or **GlintReach → Calendar → Approvals** tab and clicks **Review**:
+   - **Approve**: Locks the version for scheduling.
+   - **Request changes**: Requires written **Feedback** and returns the post to `Changes requested`.
+3. **Reopen as draft**: Unlocks an approved or scheduled post for edits (requires a fresh approval).
 
-### Scheduling a Post
-1. On an **Approved** post, click **Schedule** (or **Reschedule**).
-2. Choose the **Date**, **Time (24-hour)**, explicit **Time zone**, and **Publish to account** (your connected social profile).
-3. Click **Schedule**.
-4. View all upcoming and past posts in **GlintReach → Calendar** using the **Calendar** (Month / Week / Day) or **List** tabs.
-5. To stop a pending post before it runs, click **Cancel schedule**.
+### Scheduling & Viewing the Calendar
+1. On an **Approved** post, click **Schedule** (or **Reschedule**), select **Date**, **Time (24-hour)**, explicit **Time zone**, and **Publish to account**, then click **Schedule**.
+2. Go to **GlintReach → Calendar** to manage posts across three tabs:
+   - **Calendar** tab: Switch between **Month**, **Week**, and **Day** views using **Previous**, **Today**, **Next**, a **Time zone** selector (full IANA list + `UTC`), and status filters (**Scheduled**, **Publishing**, **Published**, **Failed**).
+   - **List** tab: Chronological list view with the same time zone and status filters.
+   - **Approvals** tab: Queue of posts waiting for administrator review.
+3. Click **Cancel schedule** on any pending post to stop it before dispatch.
 
-### Monitoring Publishing & Handling Errors
-- **Published**: Displays a **View on provider** link to open the live post, plus an **Attempts** log.
-- **Failed**: Shows the error reason and attempt history. Fix the underlying issue (for example, reconnect an expired social account or shorten text) and click **Retry publish**.
-- **Publishing status uncertain (Ambiguous)**: If a network timeout occurred after the post was sent to the social network, GlintReach pauses retries to prevent duplicate posts. Check your social profile first—only click **I checked — retry publish** if the post is confirmed not live.
+### Handling Failed or Uncertain Publishes
+- **Published**: Shows a **View on provider** link and the **Publishing attempts** history.
+- **Failed**: Shows the error reason; resolve it (e.g., reconnect an expired account) and click **Retry publish**.
+- **Publishing status uncertain (Ambiguous)**: Triggered if a network timeout occurred after the request was sent. Check your social profile first, then click **I checked — retry publish** only if the post is confirmed not live.
 
 ---
 
 ## 8. Managing Campaign Enquiries in Your Chatwoot Inbox
 
-GlintReach connects directly to your existing Chatwoot inbox—there is no separate inbox to check.
+GlintReach integrates directly into your existing Chatwoot inbox—there is no separate inbox to monitor.
 
 ### How Social Interactions Reach Your Chatwoot Inbox
-- **Tracked links → Chatwoot Web Widget / Website enquiries**: Share a GlintReach tracked link in your post. When a visitor clicks it, lands on your website, and starts a chat in your Chatwoot Web Widget (or submits an enquiry carrying those tracking parameters), the conversation appears in your normal Chatwoot inbox with campaign attribution attached.
-- **Existing Chatwoot social inboxes**: If your workspace already uses Chatwoot's native channels (such as Facebook Messenger, Instagram, or WhatsApp), those conversations arrive through Chatwoot as usual and are attributed whenever a matching referral parameter, UTM, tracked link token, or verified webhook event is present.
-- **Direct social comments (Conversation Sync)**: Once your LinkedIn app is approved for the Community Management API (`r_organization_social` / `w_organization_social`) and you click **Enable conversation sync** on your connected account under **GlintReach → Social Accounts**, GlintReach automatically creates a linked Chatwoot inbox and pulls post comments directly into Chatwoot (with two-way agent replies when `w_organization_social` is granted). Without those approved API scopes, use a GlintReach tracked link in your post.
+- **Tracked links → Chatwoot Web Widget / Website enquiries**: Share a GlintReach tracked link in your post. When a visitor clicks it, lands on your website, and starts a Chatwoot Web Widget chat (or submits an enquiry with those tracking parameters), the conversation opens in your normal inbox with attribution attached.
+- **Existing Chatwoot social inboxes**: Conversations arriving on Chatwoot's native channels (Facebook Messenger, Instagram, WhatsApp, etc.) are attributed automatically whenever matching referral parameters, UTMs, tracked link tokens, or verified webhook events are present.
+- **Direct social comments (Conversation Sync)**: Once your LinkedIn app is approved for the Community Management API (`r_organization_social` / `w_organization_social`) and **Enable conversation sync** is turned on in **Social Accounts**, comments on published posts are pulled directly into the linked Chatwoot inbox (with two-way agent replies when `w_organization_social` is granted).
 
-### Viewing Campaign Context in a Conversation
-When an inbound enquiry arrives via a tracked link, referral parameter, UTM parameter, or verified webhook, open the conversation in Chatwoot and look at the **Campaign attribution** card in the right-hand contact/conversation sidebar:
-
-- **Campaign** & **Objective** (with an **Open campaign** link to jump straight to it).
-- **Channel** (when linked to a specific published post).
-- **Source**: `Tracked link`, `Referral parameter`, `UTM parameter`, or `Verified webhook`.
-- **Confidence**: `High` (e.g., tracked link / verified webhook) or `Medium` (e.g., UTM parameter).
-- **Model**: `First touch` — each conversation keeps the first verified attribution recorded for it so attribution stays auditable and never silently shifts.
-
-> **No guessing:** If a conversation arrives without verifiable tracking evidence, the panel displays *"No campaign attribution recorded for this conversation."*
-
-### Filtering Attributed Conversations
-In your Chatwoot conversation list, use the **Campaign attribution** filter to focus on enquiries driven by GlintReach campaigns without changing your normal inbox workflow.
+### Viewing Campaign Context & Filtering Conversations
+- **Sidebar panel**: Open any conversation in Chatwoot, open the right-hand sidebar (`Alt+O`), and expand the **Campaign attribution** accordion panel (below **Conversation participants**). When attributed, it shows **Campaign** (with **Open campaign** link), **Objective**, **Channel**, **Source** (`Tracked link`, `Referral parameter`, `UTM parameter`, or `Verified webhook`), **Confidence** (`High` or `Medium`), and **Model** (`First touch`). If no verifiable evidence exists, it displays *"No campaign attribution recorded for this conversation."*
+- **Filtering**: In the Chatwoot conversation list, open **Filter conversations** and filter by **Campaign name** to focus on campaign-driven conversations.
 
 ### Recording Business Outcomes
-When a campaign-attributed conversation progresses to a real business milestone, any authorized agent or administrator can record it directly:
-
-1. In the **Campaign attribution** panel (or Analytics view), click **Record outcome**.
-2. Choose the **Outcome type**:
-   - **Qualified lead**
-   - **Booked demo**
-   - **Conversion**
-3. Optionally add **Notes** and click **Save**.
+Inside an attributed conversation's **Campaign attribution** panel (or in Analytics), any agent or administrator can click **Record outcome**, pick **Qualified lead**, **Booked demo**, or **Conversion**, add optional **Notes**, and click **Save**.
 
 ---
 
 ## 9. Measuring Results in Analytics
 
-Go to **GlintReach → Analytics** to evaluate campaign impact across your workspace.
+Go to **GlintReach → Analytics**.
 
-### Filtering Your Report
-Use the toolbar at the top to scope the report by:
-- **From / To** date range (in your account's timezone).
-- **Campaign** (`All campaigns` or a specific campaign).
-- **Connected account** (`All accounts` or a specific social profile).
+### Filtering & Exporting
+Use the top toolbar to filter by:
+- **From** and **To** dates
+- **Time zone** (IANA list + `UTC`)
+- **Campaign** (`All campaigns` or a specific campaign)
+- **Connected account** (`All accounts` or a specific social profile)
 
-### Three Distinct Metric Groups
-GlintReach separates metrics by source so numbers are never mixed or misleading:
+Click **Export CSV** in the top-right corner to download the filtered campaign performance table.
 
-1. **Social performance** *(from GlintReach tracking + verified provider APIs)*:
-   - Tracked link clicks, Published posts, Impressions, Reach, Reactions, Comments, Shares, Provider clicks.
-2. **Chatwoot engagement** *(from real Chatwoot conversation data)*:
-   - Attributed conversations, Inbound enquiries, Avg first response time, Resolved conversations, Resolution rate.
-3. **Business outcomes** *(from explicitly recorded outcomes)*:
-   - Total outcomes, Qualified leads, Booked demos, Conversions.
+### Three Separated Metric Groups
+1. **Social performance**: `Tracked link clicks`, `Published posts`, `Impressions`, `Reactions`
+2. **Chatwoot engagement**: `Attributed conversations`, `Inbound enquiries`, `Avg first response`, `Resolution rate`
+3. **Business outcomes**: `Total outcomes`, `Qualified leads`, `Booked demos`, `Conversions`
 
-Below the summary cards, review the **Campaign performance** and **Content performance** breakdown tables.
+Below the summary cards, review the **Campaign performance** and **Content performance** tables.
 
 ### Understanding "Unavailable" vs. "0"
-- **Unavailable** means the connected social provider did not return that metric (for example, due to API permissions or unsupported fields). GlintReach never substitutes `0` when data is missing.
-- **0** means the value is genuinely zero based on verified records.
-- **ROI and Cost per Acquisition (CPA)** are intentionally omitted because ad spend data is not tracked in GlintReach.
-
-### Exporting to CSV
-Click **Export CSV** to download a spreadsheet of the currently filtered campaign performance metrics.
+- **Unavailable** means the provider did not return that metric (or no response/resolution timing exists yet). GlintReach never substitutes `0` for missing data.
+- **0** means the verified count is genuinely zero.
+- **ROI and CPA** are intentionally omitted because ad spend is not tracked in GlintReach.
 
 ---
 
 ## 10. Troubleshooting and FAQ
 
 ### "GlintReach is not enabled"
-Your Chatwoot account does not currently have the GlintReach feature enabled. Contact your installation administrator to enable it for your account.
+The `:glint_reach` feature flag is not enabled for your account. Ask your installation administrator to enable it.
 
 ### "AI generation is not set up"
-AI features require an OpenAI API key configured by your installation administrator in **Super Admin → Captain settings**. Manual campaign planning, content drafting, scheduling, publishing, attribution, and analytics still work normally without AI.
+An installation administrator needs to add an OpenAI API key in **Super Admin → Captain settings**. All manual planning, drafting, scheduling, publishing, attribution, and analytics features work without AI.
+
+### Why is "Connect LinkedIn" disabled under Social Accounts?
+Check the yellow warning banner on the **LinkedIn** card. Either Active Record Encryption keys (`ACTIVE_RECORD_ENCRYPTION_*`) or LinkedIn OAuth credentials (`GLINT_REACH_LINKEDIN_CLIENT_ID` / `SECRET`) have not been configured by your installation administrator yet.
 
 ### Why can't I approve a post I submitted?
-GlintReach enforces two-person review for publishing safety. Ask another administrator on your account to review and approve your submission.
-
-### Why didn't my scheduled post publish?
-Check the post's **Publishing attempts** error message. Common causes:
-- The campaign is not **Active** (e.g., still in `Draft` or `Paused`).
-- The connected social account **expired** or was **disconnected** — reconnect it in **Social Accounts**.
-- The post text or image count exceeded the provider's limits.
-
-### Why does a social metric show "Unavailable"?
-Not every social network API exposes every metric (such as impressions or reach) for all account types or permission levels. GlintReach displays **Unavailable** rather than guessing or showing `0`.
+GlintReach enforces two-person review so no single person can draft and self-approve a live post. Ask another administrator to review it in **Calendar → Approvals**.
 
 ### Do LinkedIn comments or direct messages automatically appear in Chatwoot?
-For **LinkedIn Organization Pages** with approved Community Management API permissions (`r_organization_social`), yes—click **Enable conversation sync** on your connected account under **GlintReach → Social Accounts** and comments are pulled directly into a linked Chatwoot inbox with automatic campaign attribution (and two-way replies when `w_organization_social` is granted). For personal LinkedIn profiles (standard `w_member_social` scope), LinkedIn does not expose a comment or DM API, so include a GlintReach **Tracked Link** in your post instead.
+For **LinkedIn Organization Pages** with approved Community Management API permissions (`r_organization_social`), yes—turn on **Enable conversation sync** in **GlintReach → Social Accounts** to pull comments directly into a linked Chatwoot inbox (and send two-way replies when `w_organization_social` is granted). For personal LinkedIn profiles (`w_member_social`), LinkedIn does not expose a comment or DM API, so include a GlintReach **Tracked Link** in your post instead.
 
-### Will disabling GlintReach affect our normal Chatwoot conversations?
-No. All contacts, inboxes, conversations, and messages remain standard Chatwoot records and continue working normally even if GlintReach is turned off.
+### Will disabling GlintReach affect normal Chatwoot conversations?
+No. All contacts, inboxes, conversations, and messages remain standard Chatwoot records and continue operating normally even if GlintReach is disabled.
