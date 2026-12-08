@@ -1,8 +1,11 @@
-# Registry of platform publishers. Only LinkedIn (personal member profiles) is enabled in Phase 08;
-# other platforms remain unimplemented until LinkedIn passes its acceptance criteria.
+# Registry of platform publishers.
 module GlintReach::Publishers
   REGISTRY = {
-    'linkedin' => 'GlintReach::Publishers::Linkedin'
+    'linkedin' => 'GlintReach::Publishers::Linkedin',
+    'facebook' => 'GlintReach::Publishers::Facebook',
+    'instagram' => 'GlintReach::Publishers::Instagram',
+    'x' => 'GlintReach::Publishers::X',
+    'tiktok' => 'GlintReach::Publishers::Tiktok'
   }.freeze
 
   class << self

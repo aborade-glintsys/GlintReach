@@ -1,6 +1,9 @@
 module GlintReach::Ingestion::Providers
   REGISTRY = {
-    'linkedin' => 'GlintReach::Ingestion::Providers::Linkedin'
+    'linkedin' => 'GlintReach::Ingestion::Providers::Linkedin',
+    'facebook' => 'GlintReach::Ingestion::Providers::Facebook',
+    'instagram' => 'GlintReach::Ingestion::Providers::Instagram',
+    'x' => 'GlintReach::Ingestion::Providers::X'
   }.freeze
 
   def self.keys

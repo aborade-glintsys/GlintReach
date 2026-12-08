@@ -712,5 +712,35 @@
   value:
   locked: false
   description: 'OAuth 2.0 Client Secret from the LinkedIn Developer Portal'
+- name: GLINT_REACH_META_APP_ID
+  display_title: 'GlintReach Meta App ID'
+  value:
+  locked: false
+  description: 'Meta Developer App ID used for Facebook Pages and Instagram Business OAuth and publishing'
+- name: GLINT_REACH_META_APP_SECRET
+  display_title: 'GlintReach Meta App Secret'
+  value:
+  locked: false
+  description: 'Meta Developer App Secret used for Facebook Pages and Instagram Business OAuth and webhook verification'
+- name: GLINT_REACH_X_CLIENT_ID
+  display_title: 'GlintReach X Client ID'
+  value:
+  locked: false
+  description: 'OAuth 2.0 Client ID from the X Developer Portal'
+- name: GLINT_REACH_X_CLIENT_SECRET
+  display_title: 'GlintReach X Client Secret'
+  value:
+  locked: false
+  description: 'OAuth 2.0 Client Secret from the X Developer Portal'
+- name: GLINT_REACH_TIKTOK_CLIENT_KEY
+  display_title: 'GlintReach TikTok Client Key'
+  value:
+  locked: false
+  description: 'Client Key from the TikTok for Developers Portal (Login Kit + Content Posting API)'
+- name: GLINT_REACH_TIKTOK_CLIENT_SECRET
+  display_title: 'GlintReach TikTok Client Secret'
+  value:
+  locked: false
+  description: 'Client Secret from the TikTok for Developers Portal'
   type: secret
 ## ---- End of GlintReach Social OAuth ---- ##

@@ -1,7 +1,11 @@
 # Registry of social providers supported by GlintReach.
 module GlintReach::Social::Providers
   REGISTRY = {
-    'linkedin' => 'GlintReach::Social::Providers::Linkedin'
+    'linkedin' => 'GlintReach::Social::Providers::Linkedin',
+    'facebook' => 'GlintReach::Social::Providers::Facebook',
+    'instagram' => 'GlintReach::Social::Providers::Instagram',
+    'x' => 'GlintReach::Social::Providers::X',
+    'tiktok' => 'GlintReach::Social::Providers::Tiktok'
   }.freeze
 
   class << self

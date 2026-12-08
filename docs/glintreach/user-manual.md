@@ -86,13 +86,13 @@ Go to **GlintReach → Social Accounts**.
 
 ### Supported Providers & Limits
 Under **Supported providers**, inspect each provider's readiness badge (**Ready** or **Setup required**) and publishing limits:
-- **LinkedIn**:
-  - **Post types:** `text, image`
-  - **Text limit:** `3000 characters`
-  - **Images:** `Up to 1 per post`
-  - **Connection lasts:** `~60 days (reconnect required)`
+- **LinkedIn**: `text, image` · `3000 characters` · `Up to 1 per post` · `~60 days (reconnect required)`
+- **Facebook (Pages)**: `text, image` · `63206 characters` · `Up to 1 per post` · `~60 days (reconnect required)`
+- **Instagram (Business)**: `image` · `2200 characters` · `Up to 1 per post` · `~60 days (reconnect required)`
+- **X**: `text` · `280 characters` · `0 images` · auto-refreshable OAuth 2.0 token
+- **TikTok**: `image` · `2200 characters` · `Up to 1 per post` · auto-refreshable OAuth 2.0 token
 
-> **Setup notice:** If **Setup required** is shown (for example, missing `ACTIVE_RECORD_ENCRYPTION_*` keys or OAuth client credentials), the **Connect LinkedIn** button stays disabled until an installation administrator completes setup.
+> **Setup notice:** If **Setup required** is shown (missing `ACTIVE_RECORD_ENCRYPTION_*` keys or the provider's OAuth credentials in **Super Admin → Installation Config**), the **Connect** button stays disabled until an installation administrator completes setup.
 
 ### Connecting, Reconnecting, and Disconnecting
 1. Click **Connect LinkedIn**, sign in, and approve all requested permissions.

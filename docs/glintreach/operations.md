@@ -31,7 +31,10 @@ GlintReach is implemented as a feature-flagged (`glint_reach`), account-scoped p
 
 ### Super Admin → Installation Config
 - **AI generation:** `CAPTAIN_OPEN_AI_API_KEY` (and optional `CAPTAIN_OPEN_AI_ENDPOINT`).
-- **LinkedIn OAuth:** `GLINT_REACH_LINKEDIN_CLIENT_ID`, `GLINT_REACH_LINKEDIN_CLIENT_SECRET` (callback registered in LinkedIn Developer Portal: `{FRONTEND_URL}/glint_reach/oauth/linkedin/callback`).
+- **LinkedIn OAuth:** `GLINT_REACH_LINKEDIN_CLIENT_ID`, `GLINT_REACH_LINKEDIN_CLIENT_SECRET` (callback: `{FRONTEND_URL}/glint_reach/oauth/linkedin/callback`).
+- **Meta (Facebook Pages & Instagram Business) OAuth:** `GLINT_REACH_META_APP_ID`, `GLINT_REACH_META_APP_SECRET` (callbacks: `{FRONTEND_URL}/glint_reach/oauth/facebook/callback`, `{FRONTEND_URL}/glint_reach/oauth/instagram/callback`; webhook: `{FRONTEND_URL}/glint_reach/webhooks/social/facebook` & `.../instagram`).
+- **X OAuth:** `GLINT_REACH_X_CLIENT_ID`, `GLINT_REACH_X_CLIENT_SECRET` (callback: `{FRONTEND_URL}/glint_reach/oauth/x/callback`).
+- **TikTok OAuth:** `GLINT_REACH_TIKTOK_CLIENT_KEY`, `GLINT_REACH_TIKTOK_CLIENT_SECRET` (callback: `{FRONTEND_URL}/glint_reach/oauth/tiktok/callback`).
 
 ### Sidekiq queues & cron
 Ensure Sidekiq processes both `scheduled_jobs` and `medium` queues, and `sidekiq-cron` loads `config/schedule.yml`:
