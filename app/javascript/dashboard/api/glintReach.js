@@ -132,6 +132,34 @@ class GlintReachAPI extends ApiClient {
     return axios.delete(`${this.url}/social_accounts/${id}`);
   }
 
+  getConversationAttribution(displayId) {
+    return axios.get(`${this.url}/conversations/${displayId}/attribution`);
+  }
+
+  getTrackingLinks(campaignId) {
+    return axios.get(`${this.url}/campaigns/${campaignId}/tracking_links`);
+  }
+
+  createTrackingLink(campaignId, trackingLink) {
+    return axios.post(`${this.url}/campaigns/${campaignId}/tracking_links`, {
+      tracking_link: trackingLink,
+    });
+  }
+
+  deleteTrackingLink(campaignId, id) {
+    return axios.delete(
+      `${this.url}/campaigns/${campaignId}/tracking_links/${id}`
+    );
+  }
+
+  getAttributions({ campaignId, source, confidence, page = 1 } = {}) {
+    const params = { page };
+    if (campaignId) params.campaign_id = campaignId;
+    if (source) params.source = source;
+    if (confidence) params.confidence = confidence;
+    return axios.get(`${this.url}/attributions`, { params });
+  }
+
   setVariantAssets({ campaignId, contentItemId, variantId }, assetIds) {
     return axios.put(
       `${this.variantUrl(campaignId, contentItemId, variantId)}/assets`,

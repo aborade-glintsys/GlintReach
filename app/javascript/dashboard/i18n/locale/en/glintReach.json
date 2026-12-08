@@ -426,6 +426,48 @@
       "AMBIGUOUS_CONFIRM_TITLE": "Confirm before retrying",
       "AMBIGUOUS_CONFIRM_DESCRIPTION": "The previous request timed out after being sent, so this post may already be live. Only retry if you have checked the social network and confirmed it was not published.",
       "AMBIGUOUS_CONFIRM_BUTTON": "I checked — retry publish"
+    },
+    "ATTRIBUTION": {
+      "PANEL_TITLE": "Campaign attribution",
+      "EMPTY": "No campaign attribution recorded for this conversation.",
+      "CAMPAIGN": "Campaign",
+      "OBJECTIVE": "Objective",
+      "CHANNEL": "Channel",
+      "SOURCE": "Source",
+      "CONFIDENCE": "Confidence",
+      "MODEL": "Model",
+      "OPEN_CAMPAIGN": "Open campaign",
+      "SOURCES": {
+        "TRACKED_LINK": "Tracked link",
+        "REFERRAL_PARAM": "Referral parameter",
+        "UTM_PARAMETER": "UTM parameter",
+        "VERIFIED_WEBHOOK": "Verified webhook"
+      },
+      "CONFIDENCES": {
+        "HIGH": "High",
+        "MEDIUM": "Medium"
+      },
+      "MODELS": {
+        "FIRST_TOUCH": "First touch"
+      },
+      "LINKS_TITLE": "Tracked links",
+      "LINKS_HINT": "Share tracked links so inbound Chatwoot conversations are attributed to this campaign.",
+      "DESTINATION_URL": "Destination URL",
+      "UTM_SOURCE": "UTM source",
+      "UTM_MEDIUM": "UTM medium",
+      "UTM_CAMPAIGN": "UTM campaign",
+      "CREATE_LINK": "Create tracked link",
+      "LINK_CREATED": "Tracked link created.",
+      "LINK_COPIED": "Tracked link copied.",
+      "LINK_REMOVED": "Tracked link removed.",
+      "LINKS_EMPTY": "No tracked links yet.",
+      "COPY": "Copy",
+      "CLICKS": "{count} clicks",
+      "ENQUIRIES_TITLE": "Attributed enquiries",
+      "ENQUIRIES_EMPTY": "No Chatwoot conversations have been attributed to this campaign yet.",
+      "OPEN_CONVERSATION": "Open conversation #{id}",
+      "ALL_SOURCES": "All sources",
+      "DESTINATION_PLACEHOLDER": "https://example.com/offer"
     }
   }
 }

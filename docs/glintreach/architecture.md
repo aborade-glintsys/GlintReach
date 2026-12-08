@@ -201,6 +201,13 @@ outbound messaging), `CampaignPolicy`, `Api::V1::Accounts::CampaignsController`,
 - `retry_publish` & `publications` API + Content Studio UI status, external link, ambiguous confirmation
   dialog, and attempt history. See [publishing.md](publishing.md).
 
+### 6.8 Implemented in Phase 09
+- `GlintReach::TrackingLink` (short redirect URLs `/glint_reach/l/:token`) and `GlintReach::Attribution`
+  (explicit first-touch conversation attribution with source, confidence, sanitized evidence and audit).
+- `GlintReach::AttributionListener` on `CONVERSATION_CREATED`, HMAC-signed inbound webhook
+  `/glint_reach/webhooks/attribution/:account_id`, optional `glint_reach_campaign_id` filter in
+  `ConversationFinder`, and `<GlintReachAttributionPanel>` in `ContactPanel.vue`. See [attribution.md](attribution.md).
+
 ## 7. Tenant isolation principles
 - Every GlintReach table has `account_id NOT NULL` + index; queries start from `Current.account`.
 - Jobs receive primitive IDs and re-load through the account.

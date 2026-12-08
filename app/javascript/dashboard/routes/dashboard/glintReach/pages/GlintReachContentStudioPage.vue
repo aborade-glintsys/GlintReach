@@ -11,6 +11,8 @@ import { useGlintReachGenerationsStore } from 'dashboard/stores/glintReach/gener
 import { useGlintReachSocialAccountsStore } from 'dashboard/stores/glintReach/socialAccounts';
 import AiGenerationPanel from '../components/AiGenerationPanel.vue';
 import AssetsPanel from '../components/AssetsPanel.vue';
+import TrackingLinksPanel from '../components/TrackingLinksPanel.vue';
+import CampaignAttributionsPanel from '../components/CampaignAttributionsPanel.vue';
 import CampaignBriefForm from '../components/CampaignBriefForm.vue';
 import ContentItemsList from '../components/ContentItemsList.vue';
 import GlintReachEmptyState from '../components/GlintReachEmptyState.vue';
@@ -291,6 +293,14 @@ onBeforeUnmount(() => generationsStore.reset());
           :can-edit="!isLocked"
           @changed="campaignsStore.refreshCurrent()"
         />
+
+        <TrackingLinksPanel
+          v-if="campaign"
+          :campaign-id="campaign.id"
+          :can-edit="!isLocked"
+        />
+
+        <CampaignAttributionsPanel v-if="campaign" :campaign-id="campaign.id" />
 
         <section v-if="campaign" class="flex flex-col gap-3">
           <h2 class="mb-0 text-base font-medium text-n-slate-12">

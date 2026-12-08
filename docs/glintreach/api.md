@@ -1,4 +1,4 @@
-# GlintReach API (Phases 02–08)
+# GlintReach API (Phases 02–09)
 
 Base path: `/api/v1/accounts/:account_id/glint_reach`
 
@@ -137,6 +137,17 @@ only `draft→in_review`, `changes_requested→in_review`, `in_review→draft` a
 | GET (top-level) | `/glint_reach/oauth/:provider/callback` | – | Validates state + browser cookie + admin/flag, exchanges code, verifies ID token & scopes, upserts the account and redirects to Social Accounts with `?oauth=...` |
 
 Details, provider comparison, setup and external approval prerequisites: [social-providers.md](social-providers.md).
+
+## Tracking links & campaign attribution (Phase 09)
+| Method | Path | Access | Notes |
+| --- | --- | --- | --- |
+| GET / POST / DELETE | `/campaigns/:campaign_id/tracking_links(/:id)` | Admin + flag | Create, list and remove campaign tracked links |
+| GET | `/attributions?campaign_id=&source=&confidence=&page=` | Admin + flag | List campaign-attributed Chatwoot conversations |
+| GET | `/conversations/:display_id/attribution` | Account member (`ConversationPolicy#show?`) + flag | Read-only campaign context for the conversation sidebar (`can_open_campaign` true only for admins) |
+| GET (public) | `/glint_reach/l/:token` | Public | Increments `click_count` and redirects to `destination_url` with `gr_tid` + UTMs |
+| POST (webhook) | `/glint_reach/webhooks/attribution/:account_id` | HMAC-SHA256 signed | Verified inbound attribution with ±5 min timestamp check and `external_event_id` deduplication |
+
+Chatwoot's standard `ConversationFinder` also supports optional `glint_reach_campaign_id` when `glint_reach` is enabled. Details: [attribution.md](attribution.md).
 
 ## Lifecycle
 | Record | Transitions |

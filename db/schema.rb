@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_12_08_030501) do
+ActiveRecord::Schema[7.1].define(version: 2026_12_08_045502) do
   # These extensions should be enabled to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -1334,6 +1334,26 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_08_030501) do
     t.index ["campaign_id", "created_at"], name: "index_glint_reach_assets_on_campaign_id_and_created_at"
   end
 
+  create_table "glint_reach_attributions", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "campaign_id", null: false
+    t.bigint "content_variant_id"
+    t.bigint "publication_id"
+    t.bigint "tracking_link_id"
+    t.bigint "conversation_id", null: false
+    t.bigint "contact_id"
+    t.integer "touch_model", default: 0, null: false
+    t.integer "source", null: false
+    t.integer "confidence", null: false
+    t.string "external_event_id"
+    t.jsonb "evidence", default: {}, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id", "campaign_id", "created_at"], name: "index_glint_reach_attributions_on_account_campaign_created"
+    t.index ["account_id", "external_event_id"], name: "index_glint_reach_attributions_unique_external_event", unique: true, where: "(external_event_id IS NOT NULL)"
+    t.index ["conversation_id"], name: "index_glint_reach_attributions_on_conversation_id", unique: true
+  end
+
   create_table "glint_reach_brand_profiles", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.string "name", null: false
@@ -1349,6 +1369,7 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_08_030501) do
     t.string "approved_ctas", default: [], null: false, array: true
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.text "attribution_webhook_secret"
     t.index ["account_id"], name: "index_glint_reach_brand_profiles_on_account_id", unique: true
   end
 
@@ -1518,6 +1539,26 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_08_030501) do
     t.index ["account_id", "provider", "provider_account_id"], name: "index_glint_reach_social_accounts_unique_identity", unique: true
     t.index ["account_id", "status"], name: "index_glint_reach_social_accounts_on_account_id_and_status"
     t.index ["status", "token_expires_at"], name: "idx_on_status_token_expires_at_d75b05819e"
+  end
+
+  create_table "glint_reach_tracking_links", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "campaign_id", null: false
+    t.bigint "content_variant_id"
+    t.bigint "publication_id"
+    t.bigint "created_by_id", null: false
+    t.string "token", null: false
+    t.string "destination_url", limit: 2048, null: false
+    t.string "utm_source"
+    t.string "utm_medium"
+    t.string "utm_campaign"
+    t.string "utm_content"
+    t.integer "click_count", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id", "campaign_id"], name: "index_glint_reach_tracking_links_on_account_id_and_campaign_id"
+    t.index ["account_id", "utm_campaign"], name: "idx_on_account_id_utm_campaign_b1a7abd8cd"
+    t.index ["token"], name: "index_glint_reach_tracking_links_on_token", unique: true
   end
 
   create_table "glint_reach_variant_assets", force: :cascade do |t|
@@ -2042,6 +2083,11 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_08_030501) do
   add_foreign_key "conversation_monitors", "users", on_delete: :nullify
   add_foreign_key "glint_reach_approvals", "glint_reach_content_variants", column: "content_variant_id", on_delete: :cascade
   add_foreign_key "glint_reach_assets", "glint_reach_campaigns", column: "campaign_id", on_delete: :cascade
+  add_foreign_key "glint_reach_attributions", "accounts", on_delete: :cascade
+  add_foreign_key "glint_reach_attributions", "contacts", on_delete: :nullify
+  add_foreign_key "glint_reach_attributions", "conversations", on_delete: :cascade
+  add_foreign_key "glint_reach_attributions", "glint_reach_campaigns", column: "campaign_id", on_delete: :cascade
+  add_foreign_key "glint_reach_attributions", "glint_reach_tracking_links", column: "tracking_link_id", on_delete: :nullify
   add_foreign_key "glint_reach_content_items", "glint_reach_campaigns", column: "campaign_id", on_delete: :cascade
   add_foreign_key "glint_reach_content_variants", "glint_reach_content_items", column: "content_item_id", on_delete: :cascade
   add_foreign_key "glint_reach_generations", "glint_reach_campaigns", column: "campaign_id", on_delete: :cascade
@@ -2055,6 +2101,10 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_08_030501) do
   add_foreign_key "glint_reach_schedules", "glint_reach_content_variants", column: "content_variant_id", on_delete: :cascade
   add_foreign_key "glint_reach_schedules", "glint_reach_social_accounts", column: "social_account_id", on_delete: :nullify
   add_foreign_key "glint_reach_social_accounts", "accounts", on_delete: :cascade
+  add_foreign_key "glint_reach_tracking_links", "accounts", on_delete: :cascade
+  add_foreign_key "glint_reach_tracking_links", "glint_reach_campaigns", column: "campaign_id", on_delete: :cascade
+  add_foreign_key "glint_reach_tracking_links", "glint_reach_content_variants", column: "content_variant_id", on_delete: :nullify
+  add_foreign_key "glint_reach_tracking_links", "glint_reach_publications", column: "publication_id", on_delete: :nullify
   add_foreign_key "glint_reach_variant_assets", "glint_reach_assets", column: "asset_id", on_delete: :cascade
   add_foreign_key "glint_reach_variant_assets", "glint_reach_content_variants", column: "content_variant_id", on_delete: :cascade
   add_foreign_key "inboxes", "portals"

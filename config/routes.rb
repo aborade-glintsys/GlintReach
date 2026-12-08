@@ -187,10 +187,13 @@ Rails.application.routes.draw do
             resources :social_accounts, only: [:index, :destroy] do
               post :authorize, on: :collection, action: :start_oauth
             end
+            resources :attributions, only: [:index]
+            get 'conversations/:display_id/attribution', to: 'conversation_attributions#show'
             resources :campaigns, only: [:index, :create, :show, :update, :destroy] do
               post :transition, on: :member
               resources :generations, only: [:index, :create]
               resources :assets, only: [:index, :create, :show, :update, :destroy]
+              resources :tracking_links, only: [:index, :create, :destroy]
               resources :content_items, only: [:create, :update, :destroy] do
                 post :transition, on: :member
                 resources :variants, controller: 'content_variants', only: [:create, :update, :destroy] do
@@ -793,6 +796,8 @@ Rails.application.routes.draw do
   get 'tiktok/callback', to: 'tiktok/callbacks#show'
   get 'notion/callback', to: 'notion/callbacks#show'
   get 'glint_reach/oauth/:provider/callback', to: 'glint_reach/oauth_callbacks#show'
+  get 'glint_reach/l/:token', to: 'glint_reach/tracking_links#show'
+  post 'glint_reach/webhooks/attribution/:account_id', to: 'glint_reach/attribution_webhooks#create'
   # ----------------------------------------------------------------------
   # Routes for external service verifications
   get '.well-known/assetlinks.json' => 'android_app#assetlinks'

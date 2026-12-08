@@ -1,4 +1,5 @@
 class GlintReach::BrandProfile < ApplicationRecord
+  encrypts :attribution_webhook_secret if ENV['ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY'].present?
   TEXT_LIMIT = 5_000
   MAX_LANGUAGES = 10
   MAX_CTAS = 20

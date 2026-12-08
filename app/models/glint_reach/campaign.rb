@@ -15,6 +15,8 @@ class GlintReach::Campaign < ApplicationRecord
   has_many :generations, class_name: 'GlintReach::Generation', dependent: :delete_all
   # destroy (not delete) so Active Storage purges the blobs.
   has_many :assets, class_name: 'GlintReach::Asset', dependent: :destroy
+  has_many :tracking_links, class_name: 'GlintReach::TrackingLink', dependent: :delete_all
+  has_many :attributions, class_name: 'GlintReach::Attribution', dependent: :delete_all
 
   enum :objective, { awareness: 0, engagement: 1, traffic: 2, leads: 3, sales: 4 }, validate: true
   enum :status, { draft: 0, active: 1, paused: 2, completed: 3, archived: 4 }, validate: true
