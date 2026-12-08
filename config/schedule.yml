@@ -110,3 +110,9 @@ glint_reach_sync_metrics_job:
   cron: '0 4 * * *'
   class: 'GlintReach::SyncMetricsJob'
   queue: scheduled_jobs
+
+# executed every 10 minutes; pulls social comments/interactions for GlintReach accounts with sync enabled
+glint_reach_sync_interactions_job:
+  cron: '*/10 * * * *'
+  class: 'GlintReach::SyncInteractionsJob'
+  queue: scheduled_jobs

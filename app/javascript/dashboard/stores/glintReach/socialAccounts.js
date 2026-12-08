@@ -13,6 +13,7 @@ export const useGlintReachSocialAccountsStore = defineStore(
         isFetching: false,
         isAuthorizing: false,
         disconnectingId: null,
+        syncingId: null,
       },
     }),
 
@@ -68,6 +69,36 @@ export const useGlintReachSocialAccountsStore = defineStore(
           return rethrowApiError(error);
         } finally {
           this.uiFlags.disconnectingId = null;
+        }
+      },
+
+      async updateConversationSync(id, params) {
+        this.uiFlags.syncingId = id;
+        try {
+          const { data } = await GlintReachAPI.updateSocialConversationSync(
+            id,
+            params
+          );
+          const updated = toClient(data);
+          const index = this.accounts.findIndex(account => account.id === id);
+          if (index !== -1) this.accounts.splice(index, 1, updated);
+          return updated;
+        } catch (error) {
+          return rethrowApiError(error);
+        } finally {
+          this.uiFlags.syncingId = null;
+        }
+      },
+
+      async syncInteractions(id) {
+        this.uiFlags.syncingId = id;
+        try {
+          const { data } = await GlintReachAPI.syncSocialInteractions(id);
+          return data;
+        } catch (error) {
+          return rethrowApiError(error);
+        } finally {
+          this.uiFlags.syncingId = null;
         }
       },
 

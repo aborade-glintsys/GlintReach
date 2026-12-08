@@ -27,6 +27,7 @@ GlintReach is implemented as a feature-flagged (`glint_reach`), account-scoped p
   - `GLINT_REACH_LINKEDIN_API_VERSION` (default `202609`, format `YYYYMM`)
   - `GLINT_REACH_LINKEDIN_VISIBILITY` (`PUBLIC` default; set `CONNECTIONS` for restricted test accounts)
   - `GLINT_REACH_ATTRIBUTION_WEBHOOK_SECRET` (fallback when per-account `BrandProfile#attribution_webhook_secret` is unset)
+  - `GLINT_REACH_LINKEDIN_WEBHOOK_SECRET` (required to verify incoming `POST /glint_reach/webhooks/social/linkedin` `X-LI-Signature` HMAC-SHA256 events once LinkedIn Community Management API approval is granted)
 
 ### Super Admin → Installation Config
 - **AI generation:** `CAPTAIN_OPEN_AI_API_KEY` (and optional `CAPTAIN_OPEN_AI_ENDPOINT`).
@@ -37,6 +38,7 @@ Ensure Sidekiq processes both `scheduled_jobs` and `medium` queues, and `sidekiq
 - `glint_reach_dispatch_due_schedules_job` (`* * * * *`)
 - `glint_reach_verify_social_accounts_job` (`0 3 * * *`)
 - `glint_reach_sync_metrics_job` (`0 4 * * *`)
+- `glint_reach_sync_interactions_job` (`*/10 * * * *`) — pulls social comments for accounts with `conversation_sync_enabled` and required provider scopes; skips safely otherwise
 
 ---
 

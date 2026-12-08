@@ -17,6 +17,16 @@ json.last_error_code social_account.last_error_code
 json.last_error_message social_account.last_error_message
 json.last_verified_at social_account.last_verified_at&.to_i
 json.capabilities social_account.capabilities.to_h
+json.conversation_sync do
+  json.enabled social_account.conversation_sync_enabled
+  json.ready social_account.ingestion_ready?
+  json.reply_ready social_account.reply_ready?
+  json.inbox_id social_account.inbox_id
+  json.inbox_name social_account.inbox&.name
+  json.missing_read_scopes social_account.missing_ingestion_scopes
+  json.missing_reply_scopes social_account.missing_reply_scopes
+  json.last_synced_at social_account.last_interaction_synced_at&.to_i
+end
 json.connected_by do
   json.id social_account.connected_by_id
   json.name social_account.connected_by&.name

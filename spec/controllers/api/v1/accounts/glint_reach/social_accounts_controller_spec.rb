@@ -113,4 +113,42 @@ RSpec.describe 'GlintReach Social Accounts API', type: :request do
       expect(response).to have_http_status(:forbidden)
     end
   end
+
+  describe 'PATCH /social_accounts/:id/conversation_sync and POST /sync_interactions' do
+    let!(:social) do
+      GlintReach::SocialAccount.create!(
+        account: account, connected_by: admin, provider: 'linkedin',
+        provider_account_id: 'org-1', display_name: 'Acme Org',
+        granted_scopes: %w[openid profile w_member_social r_organization_social w_organization_social]
+      )
+    end
+
+    it 'auto-provisions a Chatwoot API inbox and enables conversation sync' do
+      allow(Chatwoot).to receive(:encryption_configured?).and_return(false)
+      patch "#{base}/social_accounts/#{social.id}/conversation_sync",
+            params: { enabled: true }, headers: headers, as: :json
+
+      expect(response).to have_http_status(:success)
+      sync = response.parsed_body['conversation_sync']
+      expect(sync).to include('enabled' => true, 'ready' => true, 'reply_ready' => true)
+      expect(account.inboxes.find(sync['inbox_id']).name).to include('Acme Org')
+    end
+
+    it 'rejects binding an inbox from another account' do
+      other_inbox = create(:inbox, account: create(:account))
+      patch "#{base}/social_accounts/#{social.id}/conversation_sync",
+            params: { enabled: true, inbox_id: other_inbox.id }, headers: headers, as: :json
+
+      expect(response).to have_http_status(:not_found)
+      expect(social.reload.inbox_id).to be_nil
+    end
+
+    it 'queues manual interaction sync for the social account' do
+      expect do
+        post "#{base}/social_accounts/#{social.id}/sync_interactions", headers: headers, as: :json
+      end.to have_enqueued_job(GlintReach::SyncInteractionsJob).with(social_account_id: social.id)
+
+      expect(response).to have_http_status(:accepted)
+    end
+  end
 end

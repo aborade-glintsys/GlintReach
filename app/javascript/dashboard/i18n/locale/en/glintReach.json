@@ -412,6 +412,19 @@
       "WARNINGS": {
         "TEXT_TOO_LONG": "Text is {count} characters; this channel allows at most {max}.",
         "TOO_MANY_IMAGES": "{count} images attached; this channel allows at most {max}."
+      },
+      "SYNC": {
+        "TITLE": "Conversation sync",
+        "ENABLE": "Enable conversation sync",
+        "DISABLE": "Disable sync",
+        "SYNC_NOW": "Sync now",
+        "READY": "Active",
+        "MISSING_SCOPES": "Waiting for API scopes ({scopes})",
+        "DISABLED": "Off",
+        "INBOX_LABEL": "Linked inbox: {name}",
+        "UPDATED": "Conversation sync updated.",
+        "SYNC_QUEUED": "Conversation sync queued.",
+        "FAILED": "Could not update conversation sync."
       }
     },
     "PUBLISHING": {

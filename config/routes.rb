@@ -186,6 +186,8 @@ Rails.application.routes.draw do
             resources :social_providers, only: [:index]
             resources :social_accounts, only: [:index, :destroy] do
               post :authorize, on: :collection, action: :start_oauth
+              patch :conversation_sync, on: :member
+              post :sync_interactions, on: :member
             end
             resources :attributions, only: [:index]
             get 'conversations/:display_id/attribution', to: 'conversation_attributions#show'
@@ -802,6 +804,7 @@ Rails.application.routes.draw do
   get 'glint_reach/oauth/:provider/callback', to: 'glint_reach/oauth_callbacks#show'
   get 'glint_reach/l/:token', to: 'glint_reach/tracking_links#show'
   post 'glint_reach/webhooks/attribution/:account_id', to: 'glint_reach/attribution_webhooks#create'
+  post 'glint_reach/webhooks/social/:provider', to: 'glint_reach/social_webhooks#create'
   # ----------------------------------------------------------------------
   # Routes for external service verifications
   get '.well-known/assetlinks.json' => 'android_app#assetlinks'

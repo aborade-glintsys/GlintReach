@@ -91,6 +91,15 @@ To publish scheduled posts directly to a social network, an administrator must c
 - **Missing permissions**: Required posting permissions were not granted during sign-in; click **Reconnect** and approve all requested permissions.
 - **Disconnect**: Click **Disconnect** to revoke and remove stored tokens. Scheduled posts targeting that account will not publish until reconnected.
 
+### Enabling Conversation Sync (Direct Comment Pulling)
+Each connected social account card displays a **Conversation sync** section:
+1. Click **Enable conversation sync** to automatically provision a linked Chatwoot inbox for that account (e.g., `GlintReach · LinkedIn (<Account Name>)`).
+2. Status indicators:
+   - **Active**: Required API permissions are granted; new post comments sync automatically every 10 minutes (or in real time when webhooks are configured). Click **Sync now** to trigger an immediate pull.
+   - **Waiting for API scopes (`r_organization_social`)**: Sync is enabled, and polling will start automatically as soon as your app receives provider approval and you reconnect with those permissions.
+   - **Off**: Conversation sync is disabled; click **Disable sync** at any time to pause it.
+3. When **write/reply permissions** (e.g., `w_organization_social`) are also granted, outgoing agent replies sent in the linked Chatwoot conversation are posted directly back to the social comment thread.
+
 ---
 
 ## 5. Creating Campaigns and Tracked Links
@@ -187,6 +196,11 @@ GlintReach uses a structured approval workflow so nothing goes live unreviewed.
 
 GlintReach connects directly to your existing Chatwoot inbox—there is no separate inbox to check.
 
+### How Social Interactions Reach Your Chatwoot Inbox
+- **Tracked links → Chatwoot Web Widget / Website enquiries**: Share a GlintReach tracked link in your post. When a visitor clicks it, lands on your website, and starts a chat in your Chatwoot Web Widget (or submits an enquiry carrying those tracking parameters), the conversation appears in your normal Chatwoot inbox with campaign attribution attached.
+- **Existing Chatwoot social inboxes**: If your workspace already uses Chatwoot's native channels (such as Facebook Messenger, Instagram, or WhatsApp), those conversations arrive through Chatwoot as usual and are attributed whenever a matching referral parameter, UTM, tracked link token, or verified webhook event is present.
+- **Direct social comments (Conversation Sync)**: Once your LinkedIn app is approved for the Community Management API (`r_organization_social` / `w_organization_social`) and you click **Enable conversation sync** on your connected account under **GlintReach → Social Accounts**, GlintReach automatically creates a linked Chatwoot inbox and pulls post comments directly into Chatwoot (with two-way agent replies when `w_organization_social` is granted). Without those approved API scopes, use a GlintReach tracked link in your post.
+
 ### Viewing Campaign Context in a Conversation
 When an inbound enquiry arrives via a tracked link, referral parameter, UTM parameter, or verified webhook, open the conversation in Chatwoot and look at the **Campaign attribution** card in the right-hand contact/conversation sidebar:
 
@@ -264,6 +278,9 @@ Check the post's **Publishing attempts** error message. Common causes:
 
 ### Why does a social metric show "Unavailable"?
 Not every social network API exposes every metric (such as impressions or reach) for all account types or permission levels. GlintReach displays **Unavailable** rather than guessing or showing `0`.
+
+### Do LinkedIn comments or direct messages automatically appear in Chatwoot?
+For **LinkedIn Organization Pages** with approved Community Management API permissions (`r_organization_social`), yes—click **Enable conversation sync** on your connected account under **GlintReach → Social Accounts** and comments are pulled directly into a linked Chatwoot inbox with automatic campaign attribution (and two-way replies when `w_organization_social` is granted). For personal LinkedIn profiles (standard `w_member_social` scope), LinkedIn does not expose a comment or DM API, so include a GlintReach **Tracked Link** in your post instead.
 
 ### Will disabling GlintReach affect our normal Chatwoot conversations?
 No. All contacts, inboxes, conversations, and messages remain standard Chatwoot records and continue working normally even if GlintReach is turned off.

@@ -150,6 +150,19 @@ class GlintReachAPI extends ApiClient {
     return axios.delete(`${this.url}/social_accounts/${id}`);
   }
 
+  updateSocialConversationSync(id, { enabled, inboxId } = {}) {
+    const payload = { enabled };
+    if (inboxId) payload.inbox_id = inboxId;
+    return axios.patch(
+      `${this.url}/social_accounts/${id}/conversation_sync`,
+      payload
+    );
+  }
+
+  syncSocialInteractions(id) {
+    return axios.post(`${this.url}/social_accounts/${id}/sync_interactions`);
+  }
+
   getConversationAttribution(displayId) {
     return axios.get(`${this.url}/conversations/${displayId}/attribution`);
   }

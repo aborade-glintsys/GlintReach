@@ -107,6 +107,39 @@ const statusLabel = account => {
 const canReconnect = account =>
   Boolean(store.providerByKey(account.provider)?.connectable);
 
+const toggleConversationSync = async account => {
+  actionError.value = '';
+  const enabled = !account.conversationSync?.enabled;
+  try {
+    await store.updateConversationSync(account.id, { enabled });
+    useAlert(t('GLINT_REACH.SOCIAL.SYNC.UPDATED'));
+  } catch (error) {
+    actionError.value = error.message || t('GLINT_REACH.SOCIAL.SYNC.FAILED');
+  }
+};
+
+const triggerSync = async account => {
+  actionError.value = '';
+  try {
+    await store.syncInteractions(account.id);
+    useAlert(t('GLINT_REACH.SOCIAL.SYNC.SYNC_QUEUED'));
+  } catch (error) {
+    actionError.value = error.message || t('GLINT_REACH.SOCIAL.SYNC.FAILED');
+  }
+};
+
+const syncStatusText = account => {
+  const sync = account.conversationSync;
+  if (!sync?.enabled) return t('GLINT_REACH.SOCIAL.SYNC.DISABLED');
+  if (sync.ready) return t('GLINT_REACH.SOCIAL.SYNC.READY');
+  if (sync.missingReadScopes?.length) {
+    return t('GLINT_REACH.SOCIAL.SYNC.MISSING_SCOPES', {
+      scopes: sync.missingReadScopes.join(', '),
+    });
+  }
+  return t('GLINT_REACH.SOCIAL.SYNC.DISABLED');
+};
+
 onMounted(() => {
   readCallbackBanner();
   load();
@@ -340,6 +373,50 @@ onMounted(() => {
             >
               {{ account.lastErrorMessage }}
             </p>
+            <div
+              v-if="account.conversationSync"
+              class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 text-xs rounded-lg bg-n-alpha-1 text-n-slate-11"
+              :data-testid="`social-sync-${account.id}`"
+            >
+              <div class="flex flex-col gap-0.5">
+                <span class="font-medium text-n-slate-12">
+                  {{ t('GLINT_REACH.SOCIAL.SYNC.TITLE') }}:
+                  {{ syncStatusText(account) }}
+                </span>
+                <span v-if="account.conversationSync.inboxName">
+                  {{
+                    t('GLINT_REACH.SOCIAL.SYNC.INBOX_LABEL', {
+                      name: account.conversationSync.inboxName,
+                    })
+                  }}
+                </span>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <Button
+                  v-if="account.status === 'connected'"
+                  size="xs"
+                  variant="faded"
+                  :data-testid="`toggle-sync-${account.id}`"
+                  :label="
+                    account.conversationSync.enabled
+                      ? t('GLINT_REACH.SOCIAL.SYNC.DISABLE')
+                      : t('GLINT_REACH.SOCIAL.SYNC.ENABLE')
+                  "
+                  :is-loading="store.uiFlags.syncingId === account.id"
+                  @click="toggleConversationSync(account)"
+                />
+                <Button
+                  v-if="account.conversationSync.ready"
+                  size="xs"
+                  variant="ghost"
+                  icon="i-lucide-refresh-cw"
+                  :data-testid="`sync-now-${account.id}`"
+                  :label="t('GLINT_REACH.SOCIAL.SYNC.SYNC_NOW')"
+                  :is-loading="store.uiFlags.syncingId === account.id"
+                  @click="triggerSync(account)"
+                />
+              </div>
+            </div>
             <div class="flex flex-wrap gap-2">
               <Button
                 v-if="account.status !== 'connected' && canReconnect(account)"
