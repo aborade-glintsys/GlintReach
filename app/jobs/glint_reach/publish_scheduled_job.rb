@@ -33,6 +33,7 @@ class GlintReach::PublishScheduledJob < ApplicationJob
   end
 
   def apply_stale_recovery(variant, schedule, max_attempts)
+    Rails.logger.warn("[GlintReach] stale_schedule schedule=#{schedule.id} attempts=#{schedule.attempts}/#{max_attempts}")
     if schedule.attempts < max_attempts
       schedule.update!(status: :pending, dispatch_started_at: nil)
       variant.update!(status: :scheduled) if variant.publishing?

@@ -33,8 +33,11 @@ class GlintReach::Analytics::Report
     }
   end
 
-  def campaign_rows_for_export
-    GlintReach::Analytics::BreakdownBuilder.new(self).campaigns(scoped_campaigns, paginate: false)
+  def each_campaign_export_batch
+    builder = GlintReach::Analytics::BreakdownBuilder.new(self)
+    scoped_campaigns.in_batches(of: 200) do |batch|
+      yield(builder.rows_for_batch(batch.order(updated_at: :desc).to_a))
+    end
   end
 
   def scoped_attributions
@@ -50,10 +53,10 @@ class GlintReach::Analytics::Report
     campaign_id ? scope.where(campaign_id: campaign_id) : scope
   end
 
-  def latest_snapshots_for(publication_ids)
-    return [] if publication_ids.empty?
+  def latest_snapshots_for(publication_ids_or_scope)
+    return [] if publication_ids_or_scope.is_a?(Array) && publication_ids_or_scope.empty?
 
-    GlintReach::MetricSnapshot.where(account_id: account.id, publication_id: publication_ids, bucket_date: from_date..to_date)
+    GlintReach::MetricSnapshot.where(account_id: account.id, publication_id: publication_ids_or_scope, bucket_date: from_date..to_date)
                               .select('DISTINCT ON (publication_id) glint_reach_metric_snapshots.*')
                               .order(:publication_id, bucket_date: :desc, captured_at: :desc)
                               .to_a
@@ -123,7 +126,7 @@ class GlintReach::Analytics::Report
 
   def social_summary
     pubs = scoped_publications
-    snapshots = latest_snapshots_for(pubs.pluck(:id))
+    snapshots = latest_snapshots_for(pubs.select(:id))
     aggregate_provider_metrics(snapshots).merge(
       'tracked_link_clicks' => tracked_link_clicks(pubs),
       'published_posts' => pubs.where(published_at: time_range).count
@@ -139,27 +142,27 @@ class GlintReach::Analytics::Report
 
   def engagement_summary
     attrs = scoped_attributions
-    conv_ids = attrs.pluck(:conversation_id)
-    total = conv_ids.size
-    resolved = conv_ids.empty? ? 0 : Conversation.where(account_id: account.id, id: conv_ids, status: :resolved).count
+    total = attrs.count
+    conv_scope = attrs.select(:conversation_id)
+    resolved = total.zero? ? 0 : Conversation.where(account_id: account.id, id: conv_scope, status: :resolved).count
     {
-      attributed_conversations: total, inbound_enquiries: count_inbound(conv_ids),
-      avg_first_response_seconds: avg_first_response(conv_ids),
+      attributed_conversations: total, inbound_enquiries: count_inbound(conv_scope, total),
+      avg_first_response_seconds: avg_first_response(conv_scope, total),
       resolved_conversations: resolved, resolution_rate: total.positive? ? (resolved.to_f / total).round(4) : nil,
       by_source: attrs.group(:source).count, by_confidence: attrs.group(:confidence).count
     }
   end
 
-  def count_inbound(conv_ids)
-    return 0 if conv_ids.empty?
+  def count_inbound(conv_scope, total)
+    return 0 if total.zero?
 
-    Message.where(account_id: account.id, conversation_id: conv_ids, message_type: :incoming, created_at: time_range).count
+    Message.where(account_id: account.id, conversation_id: conv_scope, message_type: :incoming, created_at: time_range).count
   end
 
-  def avg_first_response(conv_ids)
-    return nil if conv_ids.empty?
+  def avg_first_response(conv_scope, total)
+    return nil if total.zero?
 
-    ReportingEvent.where(account_id: account.id, conversation_id: conv_ids, name: 'first_response').average(:value)&.to_f&.round(1)
+    ReportingEvent.where(account_id: account.id, conversation_id: conv_scope, name: 'first_response').average(:value)&.to_f&.round(1)
   end
 
   def outcomes_summary

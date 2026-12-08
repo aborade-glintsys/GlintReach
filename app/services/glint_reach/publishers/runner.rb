@@ -126,6 +126,7 @@ class GlintReach::Publishers::Runner
   end
 
   def schedule_retry(publication, claimed, error, message)
+    log_publish_event('publish_retry', publication, error)
     publication.record_attempt!(started_at: claimed[:started_at], outcome: 'retry_scheduled',
                                 error_code: error.code, error_message: message, http_status: error.http_status)
     publication.update!(status: :queued, error_code: error.code, error_message: message)
@@ -136,12 +137,18 @@ class GlintReach::Publishers::Runner
     error = failure[:error]
     message = failure[:message]
     pub_status = error.ambiguous? ? :ambiguous : :failed
+    log_publish_event("publish_#{pub_status}", publication, error)
     publication.record_attempt!(started_at: claimed[:started_at], outcome: pub_status.to_s,
                                 error_code: error.code, error_message: message, http_status: error.http_status)
     publication.update!(status: pub_status, error_code: error.code, error_message: message)
     schedule&.mark_failed!(code: error.code, message: message)
     variant.update!(status: :failed) if variant.publishing? || variant.scheduled?
     nil
+  end
+
+  def log_publish_event(event, publication, error)
+    msg = "[GlintReach] #{event} pub=#{publication.id} provider=#{publication.provider} att=#{publication.attempts} code=#{error.code}"
+    Rails.logger.warn("#{msg} status=#{error.http_status}")
   end
 
   def fail_before_http(variant, schedule, publication, **failure)
@@ -160,12 +167,10 @@ class GlintReach::Publishers::Runner
   def handle_auth_revocation(social_account_id, error)
     return unless error.is_a?(GlintReach::Publishers::Error::AuthExpired) && error.http_status == 401
 
-    account = GlintReach::SocialAccount.find_by(id: social_account_id)
-    return unless account
-
-    account.update!(access_token: nil, refresh_token: nil, status: :revoked,
-                    last_error_code: 'revoked', last_error_message: I18n.t('errors.glint_reach.social.revoked'),
-                    last_verified_at: Time.current)
+    GlintReach::SocialAccount.find_by(id: social_account_id)&.update!(
+      access_token: nil, refresh_token: nil, status: :revoked, last_error_code: 'revoked',
+      last_error_message: I18n.t('errors.glint_reach.social.revoked'), last_verified_at: Time.current
+    )
   end
 
   def preflight_ineligibility(variant:, approval_id:)
@@ -190,10 +195,8 @@ class GlintReach::Publishers::Runner
   end
 
   def build_publication(variant:, schedule:)
-    variant.publications.create!(
-      schedule: schedule, approval_id: schedule.approval_id,
-      social_account_id: schedule.social_account_id, requested_by_id: schedule.scheduled_by_id
-    )
+    variant.publications.create!(schedule: schedule, approval_id: schedule.approval_id,
+                                 social_account_id: schedule.social_account_id, requested_by_id: schedule.scheduled_by_id)
   end
 
   def error_copy(error)

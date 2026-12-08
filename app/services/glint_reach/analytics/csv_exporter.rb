@@ -19,10 +19,11 @@ class GlintReach::Analytics::CsvExporter
   end
 
   def generate
-    rows = @report.campaign_rows_for_export
     body = CSV.generate(headers: true) do |csv|
       csv << HEADERS
-      rows.each { |row| csv << format_row(row) }
+      @report.each_campaign_export_batch do |rows|
+        rows.each { |row| csv << format_row(row) }
+      end
     end
     "\uFEFF#{body}"
   end

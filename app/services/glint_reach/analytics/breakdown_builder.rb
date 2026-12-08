@@ -4,12 +4,14 @@ class GlintReach::Analytics::BreakdownBuilder
     @report = report
   end
 
-  def campaigns(scope, paginate: true)
+  def campaigns(scope)
     total = scope.count
-    records = scope.order(updated_at: :desc)
-    records = records.page(@report.page).per(GlintReach::Analytics::Report::PER_PAGE) if paginate
-    rows = build_campaign_rows(records)
-    paginate ? { meta: { count: total, current_page: @report.page }, payload: rows } : rows
+    records = scope.order(updated_at: :desc).page(@report.page).per(GlintReach::Analytics::Report::PER_PAGE)
+    { meta: { count: total, current_page: @report.page }, payload: rows_for_batch(records) }
+  end
+
+  def rows_for_batch(campaigns)
+    build_campaign_rows(campaigns)
   end
 
   def publications(scope)
@@ -42,8 +44,8 @@ class GlintReach::Analytics::BreakdownBuilder
   end
 
   def campaign_snapshots(ids)
-    pub_ids = GlintReach::Publication.where(account_id: @report.account.id, campaign_id: ids).published.pluck(:id)
-    @report.latest_snapshots_for(pub_ids).group_by(&:campaign_id)
+    pub_scope = GlintReach::Publication.where(account_id: @report.account.id, campaign_id: ids).published.select(:id)
+    @report.latest_snapshots_for(pub_scope).group_by(&:campaign_id)
   end
 
   def format_campaign(campaign, counts, snapshots)

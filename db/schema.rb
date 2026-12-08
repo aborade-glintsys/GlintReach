@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_12_08_054001) do
+ActiveRecord::Schema[7.1].define(version: 2026_12_08_060500) do
   # These extensions should be enabled to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -1524,6 +1524,7 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_08_054001) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["account_id", "created_at"], name: "index_glint_reach_publications_on_account_id_and_created_at"
+    t.index ["account_id", "status", "published_at"], name: "index_glint_reach_publications_on_account_status_published"
     t.index ["content_variant_id", "id"], name: "index_glint_reach_publications_on_content_variant_id_and_id"
     t.index ["content_variant_id"], name: "index_glint_reach_publications_one_published_per_variant", unique: true, where: "(status = 2)"
     t.index ["schedule_id"], name: "index_glint_reach_publications_unique_schedule", unique: true, where: "(schedule_id IS NOT NULL)"
