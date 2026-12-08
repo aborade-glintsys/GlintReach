@@ -189,11 +189,15 @@ Rails.application.routes.draw do
             end
             resources :attributions, only: [:index]
             get 'conversations/:display_id/attribution', to: 'conversation_attributions#show'
+            resource :analytics, only: [:show], controller: 'analytics' do
+              get :export, on: :member
+            end
             resources :campaigns, only: [:index, :create, :show, :update, :destroy] do
               post :transition, on: :member
               resources :generations, only: [:index, :create]
               resources :assets, only: [:index, :create, :show, :update, :destroy]
               resources :tracking_links, only: [:index, :create, :destroy]
+              resources :outcomes, only: [:index, :create]
               resources :content_items, only: [:create, :update, :destroy] do
                 post :transition, on: :member
                 resources :variants, controller: 'content_variants', only: [:create, :update, :destroy] do

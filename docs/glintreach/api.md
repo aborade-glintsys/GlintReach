@@ -1,4 +1,4 @@
-# GlintReach API (Phases 02–09)
+# GlintReach API (Phases 02–10)
 
 Base path: `/api/v1/accounts/:account_id/glint_reach`
 
@@ -148,6 +148,15 @@ Details, provider comparison, setup and external approval prerequisites: [social
 | POST (webhook) | `/glint_reach/webhooks/attribution/:account_id` | HMAC-SHA256 signed | Verified inbound attribution with ±5 min timestamp check and `external_event_id` deduplication |
 
 Chatwoot's standard `ConversationFinder` also supports optional `glint_reach_campaign_id` when `glint_reach` is enabled. Details: [attribution.md](attribution.md).
+
+## Analytics & business outcomes (Phase 10)
+| Method | Path | Notes |
+| --- | --- | --- |
+| GET | `/analytics?from&to&timezone&campaign_id&social_account_id&page` | Overview across Social performance, Chatwoot engagement, and Business outcomes + paginated campaign and publication breakdowns. Max 366-day range; missing metrics return `null` |
+| GET | `/analytics/export?...` | UTF-8 CSV download with formula-injection neutralization (`"Unavailable"` for missing provider metrics) |
+| GET / POST | `/campaigns/:campaign_id/outcomes` | List and record explicit business outcomes (`qualified_lead`, `demo_booked`, `conversion`, optional `conversation_display_id`, `notes`) |
+
+Full metric dictionary: [metrics.md](metrics.md).
 
 ## Lifecycle
 | Record | Transitions |

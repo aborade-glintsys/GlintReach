@@ -468,6 +468,62 @@
       "OPEN_CONVERSATION": "Open conversation #{id}",
       "ALL_SOURCES": "All sources",
       "DESTINATION_PLACEHOLDER": "https://example.com/offer"
+    },
+    "ANALYTICS": {
+      "DESCRIPTION": "Verified social performance, Chatwoot engagement, and explicitly recorded business outcomes.",
+      "FROM": "From",
+      "TO": "To",
+      "CAMPAIGN_FILTER": "Campaign",
+      "ALL_CAMPAIGNS": "All campaigns",
+      "ACCOUNT_FILTER": "Connected account",
+      "ALL_ACCOUNTS": "All accounts",
+      "EXPORT_CSV": "Export CSV",
+      "EXPORT_FAILED": "Could not export analytics CSV.",
+      "UNAVAILABLE": "Unavailable",
+      "METHODOLOGY": "Attribution model: first-touch per conversation. Missing provider metrics are shown as Unavailable (never 0). ROI and CPA are omitted because spend data is not tracked.",
+      "GROUPS": {
+        "SOCIAL": "Social performance",
+        "ENGAGEMENT": "Chatwoot engagement",
+        "OUTCOMES": "Business outcomes"
+      },
+      "METRICS": {
+        "TRACKED_CLICKS": "Tracked link clicks",
+        "PUBLISHED_POSTS": "Published posts",
+        "IMPRESSIONS": "Impressions",
+        "REACH": "Reach",
+        "REACTIONS": "Reactions",
+        "COMMENTS": "Comments",
+        "SHARES": "Shares",
+        "PROVIDER_CLICKS": "Provider clicks",
+        "ATTRIBUTED_CONVERSATIONS": "Attributed conversations",
+        "INBOUND_ENQUIRIES": "Inbound enquiries",
+        "AVG_FIRST_RESPONSE": "Avg first response",
+        "RESOLVED_CONVERSATIONS": "Resolved conversations",
+        "RESOLUTION_RATE": "Resolution rate",
+        "TOTAL_OUTCOMES": "Total outcomes",
+        "QUALIFIED_LEAD": "Qualified leads",
+        "DEMO_BOOKED": "Booked demos",
+        "CONVERSION": "Conversions"
+      },
+      "RECORD_OUTCOME": "Record outcome",
+      "OUTCOME_KIND": "Outcome type",
+      "OUTCOME_NOTES": "Notes (optional)",
+      "OUTCOME_SAVED": "Outcome recorded.",
+      "OUTCOME_FAILED": "Could not record outcome.",
+      "CAMPAIGNS_TITLE": "Campaign performance",
+      "PUBLICATIONS_TITLE": "Content performance",
+      "EMPTY_CAMPAIGNS": "No campaigns match the selected filters.",
+      "EMPTY_PUBLICATIONS": "No published content in this date range.",
+      "COLUMNS": {
+        "CAMPAIGN": "Campaign",
+        "CONTENT": "Content",
+        "CHANNEL": "Channel",
+        "TRACKED_CLICKS": "Tracked clicks",
+        "CONVERSATIONS": "Conversations",
+        "OUTCOMES": "Outcomes",
+        "IMPRESSIONS": "Impressions",
+        "REACTIONS": "Reactions"
+      }
     }
   }
 }

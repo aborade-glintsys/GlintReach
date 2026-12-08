@@ -1,6 +1,24 @@
 /* global axios */
 import ApiClient from './ApiClient';
 
+const analyticsParams = ({
+  from,
+  to,
+  timezone,
+  campaignId,
+  socialAccountId,
+  page,
+} = {}) => {
+  const params = {};
+  if (from) params.from = from;
+  if (to) params.to = to;
+  if (timezone) params.timezone = timezone;
+  if (campaignId) params.campaign_id = campaignId;
+  if (socialAccountId) params.social_account_id = socialAccountId;
+  if (page) params.page = page;
+  return params;
+};
+
 const assetFormData = ({ file, altText } = {}) => {
   const formData = new FormData();
   if (file) formData.append('file', file);
@@ -158,6 +176,29 @@ class GlintReachAPI extends ApiClient {
     if (source) params.source = source;
     if (confidence) params.confidence = confidence;
     return axios.get(`${this.url}/attributions`, { params });
+  }
+
+  getAnalytics(filters = {}) {
+    return axios.get(`${this.url}/analytics`, {
+      params: analyticsParams(filters),
+    });
+  }
+
+  exportAnalyticsCsv(filters = {}) {
+    return axios.get(`${this.url}/analytics/export`, {
+      params: analyticsParams(filters),
+      responseType: 'blob',
+    });
+  }
+
+  getOutcomes(campaignId) {
+    return axios.get(`${this.url}/campaigns/${campaignId}/outcomes`);
+  }
+
+  createOutcome(campaignId, outcome) {
+    return axios.post(`${this.url}/campaigns/${campaignId}/outcomes`, {
+      outcome,
+    });
   }
 
   setVariantAssets({ campaignId, contentItemId, variantId }, assetIds) {

@@ -9,6 +9,7 @@ class GlintReach::Publication < ApplicationRecord
   belongs_to :schedule, class_name: 'GlintReach::Schedule', optional: true
   belongs_to :approval, class_name: 'GlintReach::Approval', optional: true
   belongs_to :requested_by, class_name: 'User', optional: true
+  has_many :metric_snapshots, class_name: 'GlintReach::MetricSnapshot', dependent: :delete_all
 
   enum :status, { queued: 0, publishing: 1, published: 2, failed: 3, ambiguous: 4 }, validate: true
 

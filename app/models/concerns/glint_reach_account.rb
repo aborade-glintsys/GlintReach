@@ -7,5 +7,7 @@ module GlintReachAccount
     has_one :glint_reach_brand_profile, dependent: :destroy_async, class_name: 'GlintReach::BrandProfile'
     has_many :glint_reach_social_accounts, dependent: :destroy_async, class_name: 'GlintReach::SocialAccount'
     has_many :glint_reach_attributions, dependent: :delete_all, class_name: 'GlintReach::Attribution'
+    has_many :glint_reach_outcomes, dependent: :delete_all, class_name: 'GlintReach::Outcome'
+    has_many :glint_reach_metric_snapshots, dependent: :delete_all, class_name: 'GlintReach::MetricSnapshot'
   end
 end

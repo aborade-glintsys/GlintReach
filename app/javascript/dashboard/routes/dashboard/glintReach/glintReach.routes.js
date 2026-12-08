@@ -10,6 +10,7 @@ import GlintReachCampaignsPage from './pages/GlintReachCampaignsPage.vue';
 import GlintReachContentStudioPage from './pages/GlintReachContentStudioPage.vue';
 import GlintReachCalendarPage from './pages/GlintReachCalendarPage.vue';
 import GlintReachSocialAccountsPage from './pages/GlintReachSocialAccountsPage.vue';
+import GlintReachAnalyticsPage from './pages/GlintReachAnalyticsPage.vue';
 
 export const meta = {
   featureFlag: FEATURE_FLAGS.GLINT_REACH,
@@ -24,6 +25,7 @@ const MODULE_PAGES = {
   content_studio: GlintReachContentStudioPage,
   calendar: GlintReachCalendarPage,
   social_accounts: GlintReachSocialAccountsPage,
+  analytics: GlintReachAnalyticsPage,
 };
 
 const moduleRoutes = GLINT_REACH_MODULES.map(module => ({

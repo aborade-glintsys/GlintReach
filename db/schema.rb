@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_12_08_045502) do
+ActiveRecord::Schema[7.1].define(version: 2026_12_08_054001) do
   # These extensions should be enabled to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -1452,6 +1452,24 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_08_045502) do
     t.index ["content_variant_id"], name: "index_glint_reach_generations_on_content_variant_id"
   end
 
+  create_table "glint_reach_metric_snapshots", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "campaign_id", null: false
+    t.bigint "publication_id", null: false
+    t.bigint "social_account_id"
+    t.string "provider", null: false
+    t.date "bucket_date", null: false
+    t.datetime "captured_at", null: false
+    t.integer "availability", default: 2, null: false
+    t.jsonb "metrics", default: {}, null: false
+    t.string "source_note", limit: 500
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id", "bucket_date"], name: "idx_on_account_id_bucket_date_5bb1472c6e"
+    t.index ["campaign_id", "bucket_date"], name: "idx_on_campaign_id_bucket_date_640506202b"
+    t.index ["publication_id", "bucket_date"], name: "index_glint_reach_metric_snapshots_unique_daily", unique: true
+  end
+
   create_table "glint_reach_oauth_states", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.bigint "user_id", null: false
@@ -1465,6 +1483,23 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_08_045502) do
     t.datetime "updated_at", null: false
     t.index ["expires_at"], name: "index_glint_reach_oauth_states_on_expires_at"
     t.index ["state_digest"], name: "index_glint_reach_oauth_states_on_state_digest", unique: true
+  end
+
+  create_table "glint_reach_outcomes", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "campaign_id", null: false
+    t.bigint "conversation_id"
+    t.bigint "attribution_id"
+    t.bigint "recorded_by_id", null: false
+    t.integer "kind", null: false
+    t.string "notes", limit: 1000
+    t.datetime "occurred_at", null: false
+    t.string "external_event_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id", "external_event_id"], name: "index_glint_reach_outcomes_unique_external_event", unique: true, where: "(external_event_id IS NOT NULL)"
+    t.index ["account_id", "occurred_at"], name: "index_glint_reach_outcomes_on_account_id_and_occurred_at"
+    t.index ["campaign_id", "kind"], name: "index_glint_reach_outcomes_on_campaign_id_and_kind"
   end
 
   create_table "glint_reach_publications", force: :cascade do |t|
@@ -2091,7 +2126,15 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_08_045502) do
   add_foreign_key "glint_reach_content_items", "glint_reach_campaigns", column: "campaign_id", on_delete: :cascade
   add_foreign_key "glint_reach_content_variants", "glint_reach_content_items", column: "content_item_id", on_delete: :cascade
   add_foreign_key "glint_reach_generations", "glint_reach_campaigns", column: "campaign_id", on_delete: :cascade
+  add_foreign_key "glint_reach_metric_snapshots", "accounts", on_delete: :cascade
+  add_foreign_key "glint_reach_metric_snapshots", "glint_reach_campaigns", column: "campaign_id", on_delete: :cascade
+  add_foreign_key "glint_reach_metric_snapshots", "glint_reach_publications", column: "publication_id", on_delete: :cascade
+  add_foreign_key "glint_reach_metric_snapshots", "glint_reach_social_accounts", column: "social_account_id", on_delete: :nullify
   add_foreign_key "glint_reach_oauth_states", "accounts", on_delete: :cascade
+  add_foreign_key "glint_reach_outcomes", "accounts", on_delete: :cascade
+  add_foreign_key "glint_reach_outcomes", "conversations", on_delete: :nullify
+  add_foreign_key "glint_reach_outcomes", "glint_reach_attributions", column: "attribution_id", on_delete: :nullify
+  add_foreign_key "glint_reach_outcomes", "glint_reach_campaigns", column: "campaign_id", on_delete: :cascade
   add_foreign_key "glint_reach_publications", "glint_reach_approvals", column: "approval_id", on_delete: :nullify
   add_foreign_key "glint_reach_publications", "glint_reach_campaigns", column: "campaign_id", on_delete: :cascade
   add_foreign_key "glint_reach_publications", "glint_reach_content_variants", column: "content_variant_id", on_delete: :cascade

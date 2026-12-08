@@ -208,6 +208,13 @@ outbound messaging), `CampaignPolicy`, `Api::V1::Accounts::CampaignsController`,
   `/glint_reach/webhooks/attribution/:account_id`, optional `glint_reach_campaign_id` filter in
   `ConversationFinder`, and `<GlintReachAttributionPanel>` in `ContactPanel.vue`. See [attribution.md](attribution.md).
 
+### 6.9 Implemented in Phase 10
+- `GlintReach::MetricSnapshot` (idempotent daily snapshots per publication) and `GlintReach::Outcome`
+  (explicitly recorded `qualified_lead`, `demo_booked`, `conversion`).
+- Provider-neutral `GlintReach::Metrics::Providers::Base` + `Linkedin` (honestly reports unavailable
+  under self-serve scope), daily `GlintReach::SyncMetricsJob`, SQL-aggregated `Analytics::Report`,
+  formula-safe `Analytics::CsvExporter`, and the **Analytics** UI module. See [metrics.md](metrics.md).
+
 ## 7. Tenant isolation principles
 - Every GlintReach table has `account_id NOT NULL` + index; queries start from `Current.account`.
 - Jobs receive primitive IDs and re-load through the account.
