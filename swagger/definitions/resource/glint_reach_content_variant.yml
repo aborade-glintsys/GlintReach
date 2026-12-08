@@ -42,6 +42,10 @@ properties:
     oneOf:
       - $ref: '#/components/schemas/glint_reach_schedule'
       - type: 'null'
+  latest_publication:
+    oneOf:
+      - $ref: '#/components/schemas/glint_reach_publication'
+      - type: 'null'
   asset_ids:
     type: array
     items:

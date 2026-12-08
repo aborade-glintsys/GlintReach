@@ -344,6 +344,8 @@ glint_reach_schedule:
   $ref: ./resource/glint_reach_schedule.yml
 glint_reach_social_account:
   $ref: ./resource/glint_reach_social_account.yml
+glint_reach_publication:
+  $ref: ./resource/glint_reach_publication.yml
 glint_reach_brand_profile_payload:
   $ref: ./request/glint_reach/brand_profile_payload.yml
 glint_reach_campaign_payload:

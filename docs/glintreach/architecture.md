@@ -191,6 +191,16 @@ outbound messaging), `CampaignPolicy`, `Api::V1::Accounts::CampaignsController`,
 - Daily `GlintReach::VerifySocialAccountsJob` (expiry + 401 revocation check + OAuth state cleanup).
 - Social Accounts module UI + Content Studio capability warnings. See [social-providers.md](social-providers.md).
 
+### 6.7 Implemented in Phase 08
+- `GlintReach::Publication` (`glint_reach_publications`, tracking status, attempts, `attempt_history`,
+  confirmed `external_post_id` / `external_post_url`, sanitized `provider_metadata`) and optional
+  `social_account_id` on `glint_reach_schedules`.
+- Provider-neutral `GlintReach::Publishers::Base`, `Linkedin` (`/rest/posts` + `/rest/images`), and
+  `Runner` (revalidation, HTTP outside DB locks, bounded retries for transient errors, `ambiguous`
+  state with manual confirmation for mid-flight timeouts).
+- `retry_publish` & `publications` API + Content Studio UI status, external link, ambiguous confirmation
+  dialog, and attempt history. See [publishing.md](publishing.md).
+
 ## 7. Tenant isolation principles
 - Every GlintReach table has `account_id NOT NULL` + index; queries start from `Current.account`.
 - Jobs receive primitive IDs and re-load through the account.

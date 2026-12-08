@@ -1018,6 +1018,16 @@
     - $ref: '#/components/parameters/account_id'
   get:
     $ref: ./application/glint_reach/variants_approvals.yml
+/api/v1/accounts/{account_id}/glint_reach/campaigns/{campaign_id}/content_items/{content_item_id}/variants/{id}/retry_publish:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+  post:
+    $ref: ./application/glint_reach/variants_retry_publish.yml
+/api/v1/accounts/{account_id}/glint_reach/campaigns/{campaign_id}/content_items/{content_item_id}/variants/{id}/publications:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+  get:
+    $ref: ./application/glint_reach/variants_publications.yml
 /api/v1/accounts/{account_id}/glint_reach/calendar:
   parameters:
     - $ref: '#/components/parameters/account_id'

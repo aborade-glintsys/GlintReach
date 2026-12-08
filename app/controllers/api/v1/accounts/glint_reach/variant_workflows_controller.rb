@@ -14,12 +14,28 @@ class Api::V1::Accounts::GlintReach::VariantWorkflowsController < Api::V1::Accou
 
   def schedule
     run do |workflow|
-      workflow.schedule!(date: params.require(:date), time: params.require(:time), timezone: params.require(:timezone))
+      workflow.schedule!(
+        date: params.require(:date), time: params.require(:time),
+        timezone: params.require(:timezone), social_account_id: params[:social_account_id]
+      )
+    end
+  end
+
+  def retry_publish
+    run do |workflow|
+      workflow.retry_publish!(
+        confirm_ambiguous: params[:confirm_ambiguous],
+        social_account_id: params[:social_account_id]
+      )
     end
   end
 
   def approvals
     @approvals = @variant.approvals.includes(:reviewer).reverse
+  end
+
+  def publications
+    @publications = @variant.publications.includes(:social_account).recent
   end
 
   private

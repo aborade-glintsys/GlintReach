@@ -9,6 +9,8 @@ class GlintReach::Schedule < ApplicationRecord
   belongs_to :content_variant, class_name: 'GlintReach::ContentVariant'
   belongs_to :approval, class_name: 'GlintReach::Approval'
   belongs_to :scheduled_by, class_name: 'User'
+  belongs_to :social_account, class_name: 'GlintReach::SocialAccount', optional: true
+  has_one :publication, class_name: 'GlintReach::Publication', dependent: :nullify, inverse_of: :schedule
 
   enum :status, { pending: 0, dispatching: 1, dispatched: 2, cancelled: 3, failed: 4 }, validate: true
 

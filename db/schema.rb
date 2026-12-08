@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_11_20_071501) do
+ActiveRecord::Schema[7.1].define(version: 2026_12_08_030501) do
   # These extensions should be enabled to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -1446,6 +1446,33 @@ ActiveRecord::Schema[7.1].define(version: 2026_11_20_071501) do
     t.index ["state_digest"], name: "index_glint_reach_oauth_states_on_state_digest", unique: true
   end
 
+  create_table "glint_reach_publications", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "campaign_id", null: false
+    t.bigint "content_variant_id", null: false
+    t.bigint "social_account_id"
+    t.bigint "schedule_id"
+    t.bigint "approval_id"
+    t.bigint "requested_by_id"
+    t.string "provider", null: false
+    t.integer "status", default: 0, null: false
+    t.integer "attempts", default: 0, null: false
+    t.string "external_post_id"
+    t.string "external_post_url"
+    t.jsonb "provider_metadata", default: {}, null: false
+    t.jsonb "attempt_history", default: [], null: false
+    t.string "error_code"
+    t.string "error_message", limit: 500
+    t.datetime "last_attempt_at"
+    t.datetime "published_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id", "created_at"], name: "index_glint_reach_publications_on_account_id_and_created_at"
+    t.index ["content_variant_id", "id"], name: "index_glint_reach_publications_on_content_variant_id_and_id"
+    t.index ["content_variant_id"], name: "index_glint_reach_publications_one_published_per_variant", unique: true, where: "(status = 2)"
+    t.index ["schedule_id"], name: "index_glint_reach_publications_unique_schedule", unique: true, where: "(schedule_id IS NOT NULL)"
+  end
+
   create_table "glint_reach_schedules", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.bigint "content_variant_id", null: false
@@ -1461,8 +1488,10 @@ ActiveRecord::Schema[7.1].define(version: 2026_11_20_071501) do
     t.datetime "finished_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.bigint "social_account_id"
     t.index ["account_id", "scheduled_at"], name: "index_glint_reach_schedules_on_account_id_and_scheduled_at"
     t.index ["content_variant_id"], name: "index_glint_reach_schedules_one_live_per_variant", unique: true, where: "(status = ANY (ARRAY[0, 1]))"
+    t.index ["social_account_id"], name: "index_glint_reach_schedules_on_social_account_id"
     t.index ["status", "scheduled_at"], name: "index_glint_reach_schedules_on_status_and_scheduled_at"
   end
 
@@ -2017,8 +2046,14 @@ ActiveRecord::Schema[7.1].define(version: 2026_11_20_071501) do
   add_foreign_key "glint_reach_content_variants", "glint_reach_content_items", column: "content_item_id", on_delete: :cascade
   add_foreign_key "glint_reach_generations", "glint_reach_campaigns", column: "campaign_id", on_delete: :cascade
   add_foreign_key "glint_reach_oauth_states", "accounts", on_delete: :cascade
+  add_foreign_key "glint_reach_publications", "glint_reach_approvals", column: "approval_id", on_delete: :nullify
+  add_foreign_key "glint_reach_publications", "glint_reach_campaigns", column: "campaign_id", on_delete: :cascade
+  add_foreign_key "glint_reach_publications", "glint_reach_content_variants", column: "content_variant_id", on_delete: :cascade
+  add_foreign_key "glint_reach_publications", "glint_reach_schedules", column: "schedule_id", on_delete: :nullify
+  add_foreign_key "glint_reach_publications", "glint_reach_social_accounts", column: "social_account_id", on_delete: :nullify
   add_foreign_key "glint_reach_schedules", "glint_reach_approvals", column: "approval_id", on_delete: :cascade
   add_foreign_key "glint_reach_schedules", "glint_reach_content_variants", column: "content_variant_id", on_delete: :cascade
+  add_foreign_key "glint_reach_schedules", "glint_reach_social_accounts", column: "social_account_id", on_delete: :nullify
   add_foreign_key "glint_reach_social_accounts", "accounts", on_delete: :cascade
   add_foreign_key "glint_reach_variant_assets", "glint_reach_assets", column: "asset_id", on_delete: :cascade
   add_foreign_key "glint_reach_variant_assets", "glint_reach_content_variants", column: "content_variant_id", on_delete: :cascade

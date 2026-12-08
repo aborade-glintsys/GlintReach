@@ -8,7 +8,7 @@ class GlintReach::ContentVariant < ApplicationRecord
     'approved' => %w[scheduled draft],
     'scheduled' => %w[approved publishing],
     'publishing' => %w[published failed],
-    'failed' => %w[scheduled draft],
+    'failed' => %w[scheduled publishing draft],
     'published' => []
   }.freeze
   # Content (text, hashtags, assets) can only change, by hand or by AI, in these states.
@@ -29,6 +29,9 @@ class GlintReach::ContentVariant < ApplicationRecord
   has_many :schedules, class_name: 'GlintReach::Schedule', dependent: :delete_all, inverse_of: :content_variant
   has_one :latest_schedule, -> { where.not(status: :cancelled).order(id: :desc) },
           class_name: 'GlintReach::Schedule', inverse_of: :content_variant, dependent: nil
+  has_many :publications, -> { order(id: :desc) }, class_name: 'GlintReach::Publication', dependent: :delete_all, inverse_of: :content_variant
+  has_one :latest_publication, -> { order(id: :desc) },
+          class_name: 'GlintReach::Publication', inverse_of: :content_variant, dependent: nil
 
   # Common fields only. Platform-specific attributes, when a real requirement appears, go into a
   # single validated jsonb column (see docs/glintreach/architecture.md).

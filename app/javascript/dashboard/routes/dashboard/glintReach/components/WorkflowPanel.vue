@@ -3,6 +3,7 @@ import { ref, computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useAlert } from 'dashboard/composables';
 import Button from 'dashboard/components-next/button/Button.vue';
+import Dialog from 'dashboard/components-next/dialog/Dialog.vue';
 import { useGlintReachCampaignsStore } from 'dashboard/stores/glintReach/campaigns';
 import ScheduleDialog from './ScheduleDialog.vue';
 import { formatInstant } from '../helpers/calendar';
@@ -25,10 +26,19 @@ const showReview = ref(false);
 const feedback = ref('');
 const scheduleDialog = ref(null);
 const scheduleError = ref('');
+const ambiguousDialog = ref(null);
+const showAttempts = ref(false);
 
 const can = computed(() => props.variant.permissions || {});
 const schedule = computed(() => props.variant.schedule);
 const approval = computed(() => props.variant.latestApproval);
+const publication = computed(() => props.variant.latestPublication);
+const isConfirmedPublished = computed(
+  () =>
+    publication.value?.status === 'published' &&
+    Boolean(publication.value?.externalPostId)
+);
+const isAmbiguous = computed(() => publication.value?.status === 'ambiguous');
 const target = computed(() => ({
   campaignId: props.campaignId,
   contentItemId: props.variant.contentItemId,
@@ -92,6 +102,21 @@ const openSchedule = () => {
   );
 };
 
+const triggerRetryPublish = () => {
+  if (isAmbiguous.value) {
+    ambiguousDialog.value?.open();
+    return;
+  }
+  act('retry_publish', 'GLINT_REACH.PUBLISHING.RETRY_QUEUED');
+};
+
+const confirmAmbiguousRetry = () => {
+  ambiguousDialog.value?.close();
+  act('retry_publish', 'GLINT_REACH.PUBLISHING.RETRY_QUEUED', {
+    confirmAmbiguous: true,
+  });
+};
+
 const submitSchedule = async values => {
   scheduleError.value = '';
   try {
@@ -106,6 +131,79 @@ const submitSchedule = async values => {
 
 <template>
   <div class="flex flex-col gap-2" data-testid="workflow-panel">
+    <div
+      v-if="isConfirmedPublished"
+      class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 text-xs rounded-lg bg-n-teal-3 text-n-teal-11"
+      data-testid="publication-published"
+    >
+      <span class="font-medium">
+        {{ t('GLINT_REACH.PUBLISHING.PUBLISHED') }}
+      </span>
+      <a
+        v-if="publication.externalPostUrl"
+        :href="publication.externalPostUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="font-medium underline"
+        data-testid="publication-external-link"
+      >
+        {{ t('GLINT_REACH.PUBLISHING.VIEW_POST') }}
+      </a>
+    </div>
+    <div
+      v-else-if="isAmbiguous"
+      class="flex flex-col gap-1 px-3 py-2 text-xs rounded-lg bg-n-amber-3 text-n-amber-11"
+      data-testid="publication-ambiguous"
+    >
+      <span class="font-medium">
+        {{ t('GLINT_REACH.PUBLISHING.AMBIGUOUS_TITLE') }}
+      </span>
+      <span>{{ publication.errorMessage }}</span>
+    </div>
+    <div
+      v-else-if="publication && publication.status === 'failed'"
+      class="flex flex-col gap-1 px-3 py-2 text-xs rounded-lg bg-n-ruby-3 text-n-ruby-11"
+      data-testid="publication-failed"
+    >
+      <span class="font-medium">
+        {{ t('GLINT_REACH.PUBLISHING.FAILED_TITLE') }}
+      </span>
+      <span>{{ publication.errorMessage }}</span>
+    </div>
+
+    <div v-if="publication?.attemptHistory?.length" class="flex flex-col gap-1">
+      <button
+        type="button"
+        class="text-xs underline w-fit text-n-slate-11 hover:text-n-slate-12"
+        data-testid="toggle-attempt-history"
+        @click="showAttempts = !showAttempts"
+      >
+        {{
+          t('GLINT_REACH.PUBLISHING.ATTEMPTS', {
+            count: publication.attemptHistory.length,
+          })
+        }}
+      </button>
+      <ul
+        v-if="showAttempts"
+        class="flex flex-col gap-1 pl-3 m-0 text-xs list-disc text-n-slate-11"
+        data-testid="attempt-history-list"
+      >
+        <li
+          v-for="entry in publication.attemptHistory"
+          :key="`${entry.attempt}-${entry.startedAt}`"
+        >
+          {{
+            t('GLINT_REACH.PUBLISHING.ATTEMPT_ROW', {
+              attempt: entry.attempt,
+              outcome: entry.outcome,
+              error: entry.errorMessage ? ` — ${entry.errorMessage}` : '',
+            })
+          }}
+        </li>
+      </ul>
+    </div>
+
     <div
       v-if="schedule"
       class="flex flex-col gap-1 px-3 py-2 text-xs rounded-lg"
@@ -195,6 +293,16 @@ const submitSchedule = async values => {
         @click="act('cancel_schedule', 'GLINT_REACH.WORKFLOW.CANCELLED')"
       />
       <Button
+        v-if="can.retryPublish"
+        size="xs"
+        variant="faded"
+        icon="i-lucide-refresh-cw"
+        data-testid="workflow-retry-publish"
+        :label="t('GLINT_REACH.PUBLISHING.RETRY')"
+        :is-loading="busy === 'retry_publish'"
+        @click="triggerRetryPublish"
+      />
+      <Button
         v-if="can.reopen"
         size="xs"
         variant="ghost"
@@ -257,8 +365,19 @@ const submitSchedule = async values => {
       </div>
     </form>
 
+    <Dialog
+      ref="ambiguousDialog"
+      type="alert"
+      :title="t('GLINT_REACH.PUBLISHING.AMBIGUOUS_CONFIRM_TITLE')"
+      :description="t('GLINT_REACH.PUBLISHING.AMBIGUOUS_CONFIRM_DESCRIPTION')"
+      :confirm-button-label="
+        t('GLINT_REACH.PUBLISHING.AMBIGUOUS_CONFIRM_BUTTON')
+      "
+      @confirm="confirmAmbiguousRetry"
+    />
     <ScheduleDialog
       ref="scheduleDialog"
+      :platform="variant.platform"
       :is-saving="busy === 'schedule'"
       :server-error="scheduleError"
       @submit="submitSchedule"

@@ -32,5 +32,12 @@ json.schedule do
     json.nil!
   end
 end
+json.latest_publication do
+  if variant.latest_publication
+    json.partial! 'api/v1/models/glint_reach/publication', formats: [:json], publication: variant.latest_publication
+  else
+    json.nil!
+  end
+end
 json.created_at variant.created_at.to_i
 json.updated_at variant.updated_at.to_i

@@ -196,10 +196,11 @@ Rails.application.routes.draw do
                 resources :variants, controller: 'content_variants', only: [:create, :update, :destroy] do
                   member do
                     post :transition
-                    %w[submit withdraw review reopen schedule cancel_schedule].each do |action|
+                    %w[submit withdraw review reopen schedule cancel_schedule retry_publish].each do |action|
                       post action, to: "variant_workflows##{action}"
                     end
                     get :approvals, to: 'variant_workflows#approvals'
+                    get :publications, to: 'variant_workflows#publications'
                   end
                   resource :assets, controller: 'variant_assets', only: [:update]
                 end

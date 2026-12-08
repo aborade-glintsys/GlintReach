@@ -2,6 +2,7 @@
 import { ref, computed, inject } from 'vue';
 import { useI18n } from 'vue-i18n';
 import Dialog from 'dashboard/components-next/dialog/Dialog.vue';
+import { useGlintReachSocialAccountsStore } from 'dashboard/stores/glintReach/socialAccounts';
 import {
   browserTimezone,
   timezoneOptions,
@@ -13,6 +14,7 @@ import {
 // Collects a wall-clock date and time plus an explicit IANA time zone. The
 // server converts it to UTC and rejects DST gaps and out-of-range times.
 const props = defineProps({
+  platform: { type: String, default: '' },
   isSaving: { type: Boolean, default: false },
   serverError: { type: String, default: '' },
 });
@@ -20,13 +22,18 @@ const emit = defineEmits(['submit']);
 
 const { t } = useI18n();
 const shell = inject('glintReachShell', ref(null));
+const socialStore = useGlintReachSocialAccountsStore();
 const dialog = ref(null);
 const date = ref('');
 const time = ref('09:00');
 const timezone = ref('UTC');
+const socialAccountId = ref(null);
 const localError = ref('');
 
 const zones = computed(() => timezoneOptions(timezone.value));
+const connectedAccounts = computed(() =>
+  props.platform ? socialStore.connectedForProvider(props.platform) : []
+);
 const message = computed(() => localError.value || props.serverError);
 
 // existing: { scheduledAt (epoch seconds), timezone } when rescheduling.
@@ -41,6 +48,8 @@ const open = (existing = null) => {
     date.value = todayIn(timezone.value);
     time.value = '09:00';
   }
+  socialAccountId.value =
+    existing?.socialAccountId || connectedAccounts.value[0]?.id || null;
   dialog.value?.open();
 };
 const close = () => dialog.value?.close();
@@ -54,11 +63,13 @@ const submit = () => {
     localError.value = t('GLINT_REACH.WORKFLOW.SCHEDULE.INVALID');
     return;
   }
-  emit('submit', {
+  const payload = {
     date: date.value,
     time: time.value,
     timezone: timezone.value,
-  });
+  };
+  if (socialAccountId.value) payload.socialAccountId = socialAccountId.value;
+  emit('submit', payload);
 };
 
 defineExpose({ open, close });
@@ -108,8 +119,31 @@ defineExpose({ open, close });
           </option>
         </select>
       </label>
+      <label
+        v-if="connectedAccounts.length"
+        class="flex flex-col gap-1 text-sm text-n-slate-12"
+      >
+        {{ t('GLINT_REACH.WORKFLOW.SCHEDULE.SOCIAL_ACCOUNT') }}
+        <select
+          v-model="socialAccountId"
+          class="!mb-0"
+          data-testid="schedule-social-account"
+        >
+          <option
+            v-for="account in connectedAccounts"
+            :key="account.id"
+            :value="account.id"
+          >
+            {{ account.displayName }}
+          </option>
+        </select>
+      </label>
       <p class="mb-0 text-xs text-n-slate-11">
-        {{ t('GLINT_REACH.WORKFLOW.SCHEDULE.NOTE') }}
+        {{
+          connectedAccounts.length
+            ? t('GLINT_REACH.WORKFLOW.SCHEDULE.NOTE_CONNECTED')
+            : t('GLINT_REACH.WORKFLOW.SCHEDULE.NOTE')
+        }}
       </p>
       <p
         v-if="message"

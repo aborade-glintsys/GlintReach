@@ -47,14 +47,28 @@ class GlintReach::Workflow
     end
   end
 
-  def schedule!(date:, time:, timezone:)
+  def schedule!(date:, time:, timezone:, social_account_id: nil)
     perform(to: 'scheduled', allow_same: true) do
       approval = current_approval!
+      social_account = resolve_schedule_social_account!(social_account_id)
       at = GlintReach::Workflow::ScheduleTime.parse(date: date, time: time, timezone: timezone, campaign: campaign)
-      variant.scheduled? ? reschedule!(at, timezone) : create_schedule!(at, timezone, approval)
+      variant.scheduled? ? reschedule!(at, timezone, social_account) : create_schedule!(at, timezone, approval, social_account)
     end
   rescue GlintReach::Workflow::ScheduleTime::Invalid => e
     raise Conflict, e.message
+  end
+
+  # Safe manual retry for a failed publication. Preserves all prior publication & attempt history.
+  # Requires explicit confirmation when the previous outcome was ambiguous so duplicates are avoided.
+  def retry_publish!(confirm_ambiguous: false, social_account_id: nil)
+    publication = nil
+    perform(to: 'publishing', from: %w[failed]) do
+      check_retry_preconditions!(confirm_ambiguous)
+      publication = create_retry_publication!(social_account_id)
+      variant.update!(status: :publishing)
+    end
+    GlintReach::PublishPublicationJob.perform_later(publication.id) if publication
+    variant
   end
 
   def cancel_schedule!
@@ -79,7 +93,7 @@ class GlintReach::Workflow
     open_campaign = !campaign.locked?
     flags = PERMISSION_STATUSES.transform_values { |statuses| open_campaign && statuses.include?(variant.status) }
     flags[:review] &&= variant.submitted_by_id != user.id
-    { edit: open_campaign && variant.editable?, **flags, cancel_schedule: variant.scheduled? }
+    { edit: open_campaign && variant.editable?, **flags, cancel_schedule: variant.scheduled?, retry_publish: retry_publish_allowed? }
   end
 
   private
@@ -120,16 +134,58 @@ class GlintReach::Workflow
     approval
   end
 
-  def create_schedule!(at, timezone, approval)
-    variant.schedules.create!(scheduled_at: at, timezone: timezone, approval: approval, scheduled_by: user)
+  def create_schedule!(at, timezone, approval, social_account)
+    variant.schedules.create!(
+      scheduled_at: at, timezone: timezone, approval: approval,
+      scheduled_by: user, social_account: social_account
+    )
     variant.update!(status: :scheduled)
   end
 
-  def reschedule!(at, timezone)
+  def reschedule!(at, timezone, social_account)
     schedule = live_schedule!
     fail_with!(Conflict, :dispatch_started) unless schedule.pending?
-    schedule.update!(scheduled_at: at, timezone: timezone, scheduled_by: user)
+    attrs = { scheduled_at: at, timezone: timezone, scheduled_by: user }
+    attrs[:social_account] = social_account if social_account
+    schedule.update!(attrs)
     variant.update!(updated_at: Time.current) # bumps lock_version so other open editors see the change
+  end
+
+  def resolve_schedule_social_account!(social_account_id)
+    scope = variant.account.glint_reach_social_accounts.where(provider: variant.platform)
+    if social_account_id.present?
+      account = scope.active_connection.find_by(id: social_account_id)
+      fail_with!(Conflict, :social_account_invalid) if account.nil? || account.token_expired?
+      return account
+    end
+    connected = scope.active_connection.order(:id).to_a
+    connected.size == 1 && !connected.first.token_expired? ? connected.first : nil
+  end
+
+  def retry_publish_allowed?
+    variant.failed? && campaign.active? && GlintReach::Publishers.available?(variant.platform)
+  end
+
+  def check_retry_preconditions!(confirm_ambiguous)
+    fail_with!(Conflict, :campaign_not_active) unless campaign.active?
+    fail_with!(Conflict, :publisher_unavailable) unless GlintReach::Publishers.available?(variant.platform)
+    return unless variant.latest_publication&.ambiguous? && !ActiveModel::Type::Boolean.new.cast(confirm_ambiguous)
+
+    fail_with!(Conflict, :ambiguous_confirmation_required)
+  end
+
+  def create_retry_publication!(social_account_id)
+    variant.publications.create!(
+      approval: current_approval!, social_account: require_connected_social_account!(social_account_id),
+      requested_by: user, status: :queued
+    )
+  end
+
+  def require_connected_social_account!(social_account_id)
+    chosen_id = social_account_id.presence || variant.latest_publication&.social_account_id || variant.latest_schedule&.social_account_id
+    account = resolve_schedule_social_account!(chosen_id)
+    fail_with!(Conflict, :social_account_missing) if account.nil?
+    account
   end
 
   def live_schedule!

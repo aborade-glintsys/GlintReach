@@ -7,3 +7,4 @@ json.error_code schedule.error_code
 json.error_message schedule.error_message
 json.attempts schedule.attempts
 json.scheduled_by_id schedule.scheduled_by_id
+json.social_account_id schedule.social_account_id

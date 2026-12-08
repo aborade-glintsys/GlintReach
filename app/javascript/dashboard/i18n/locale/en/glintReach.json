@@ -316,7 +316,9 @@
         "TIME": "Time (24-hour)",
         "TIMEZONE": "Time zone",
         "NOTE": "Publishing to social networks is not available yet. At the scheduled time this post will be marked as failed with that reason; nothing is posted.",
-        "INVALID": "Enter a date and a time."
+        "INVALID": "Enter a date and a time.",
+        "SOCIAL_ACCOUNT": "Publish to account",
+        "NOTE_CONNECTED": "This approved post will be published to the selected account at the scheduled time."
       }
     },
     "CALENDAR": {
@@ -411,6 +413,19 @@
         "TEXT_TOO_LONG": "Text is {count} characters; this channel allows at most {max}.",
         "TOO_MANY_IMAGES": "{count} images attached; this channel allows at most {max}."
       }
+    },
+    "PUBLISHING": {
+      "PUBLISHED": "Published",
+      "VIEW_POST": "View on provider",
+      "FAILED_TITLE": "Publishing failed",
+      "AMBIGUOUS_TITLE": "Publishing status uncertain — check provider before retrying",
+      "RETRY": "Retry publish",
+      "RETRY_QUEUED": "Publishing retry queued.",
+      "ATTEMPTS": "Publishing attempts ({count})",
+      "ATTEMPT_ROW": "Attempt #{attempt}: {outcome}{error}",
+      "AMBIGUOUS_CONFIRM_TITLE": "Confirm before retrying",
+      "AMBIGUOUS_CONFIRM_DESCRIPTION": "The previous request timed out after being sent, so this post may already be live. Only retry if you have checked the social network and confirmed it was not published.",
+      "AMBIGUOUS_CONFIRM_BUTTON": "I checked — retry publish"
     }
   }
 }

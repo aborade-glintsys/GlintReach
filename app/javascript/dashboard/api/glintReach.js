@@ -99,6 +99,12 @@ class GlintReachAPI extends ApiClient {
     );
   }
 
+  getVariantPublications({ campaignId, contentItemId, variantId }) {
+    return axios.get(
+      `${this.variantUrl(campaignId, contentItemId, variantId)}/publications`
+    );
+  }
+
   getCalendar({ from, to, timezone, status = [], campaignId } = {}) {
     const params = { from, to, timezone };
     if (status.length) params.status = status;

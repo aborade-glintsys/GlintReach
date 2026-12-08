@@ -131,6 +131,11 @@ en:
         already_scheduled: This version is already scheduled.
         dispatch_started: Publishing has already started for this version, so it can no longer be changed.
         schedule_missing: No active schedule was found for this version.
+        campaign_not_active: Activate the campaign before publishing this version.
+        publisher_unavailable: Publishing is not available for this channel yet.
+        social_account_invalid: Choose a connected, unexpired social account for this channel.
+        social_account_missing: Connect an eligible social account for this channel before publishing.
+        ambiguous_confirmation_required: The last publishing attempt timed out and may already be live. Check the social network first, then confirm to retry.
       schedule_time:
         invalid_timezone: Choose a valid time zone.
         invalid_date: Enter a valid date (YYYY-MM-DD).
@@ -146,6 +151,14 @@ en:
         approval_invalid: The approval no longer matches the content, so it was not published.
         publisher_unavailable: Publishing to social networks is not available yet, so this post was not published.
         dispatch_timeout: Publishing did not complete after several attempts.
+        social_account_missing: No connected social account was available for this channel at the scheduled time.
+        auth_expired: The social account connection expired or was revoked. Reconnect it and retry.
+        permission_denied: The social account is missing required posting permissions. Reconnect and approve all permissions.
+        validation_error: The post did not meet the social provider's content or media requirements.
+        rate_limited: The social provider rate limited publishing requests. Try again shortly.
+        transient_error: The social provider was temporarily unavailable. Retry when ready.
+        ambiguous_outcome: The request timed out after being sent to the provider, so the post may already be live. Check the provider before retrying.
+        unexpected: An unexpected error occurred while publishing. Check the provider before retrying.
       calendar:
         invalid_range: Choose a valid date range of at most 62 days.
       social:

@@ -1,4 +1,4 @@
-# GlintReach API (Phases 02–07)
+# GlintReach API (Phases 02–08)
 
 Base path: `/api/v1/accounts/:account_id/glint_reach`
 
@@ -109,7 +109,9 @@ stale `lock_version`, a locked campaign, stale or missing approval, invalid sche
 | POST | `/withdraw` | – |
 | POST | `/review` | `{ decision: approved\|changes_requested, feedback }` |
 | POST | `/reopen` | – |
-| POST | `/schedule` | `{ date: YYYY-MM-DD, time: HH:MM, timezone: IANA }` (also reschedules) |
+| POST | `/schedule` | `{ date: YYYY-MM-DD, time: HH:MM, timezone: IANA, social_account_id? }` (also reschedules) |
+| POST | `/retry_publish` | `{ confirm_ambiguous?, social_account_id?, lock_version? }` (retries a failed variant, preserving history) |
+| GET | `/publications` | Publication history & per-attempt log, newest first |
 | POST | `/cancel_schedule` | – |
 | GET | `/approvals` | Approval history, newest first |
 
@@ -123,7 +125,7 @@ Variant JSON adds `lock_version`, `editable`, `submitted_by_id`, `submitted_at`,
 (`status, scheduled_at, scheduled_at_iso, timezone, error_code, error_message, attempts`). The shell adds
 `timezone` (the account reporting zone as IANA, or null). The Phase 02 `/transition` endpoint now supports
 only `draft→in_review`, `changes_requested→in_review`, `in_review→draft` and `approved|failed→draft`
-(through the workflow); other moves return 409. Details: [workflow.md](workflow.md).
+(through the workflow); other moves return 409. Variant JSON also includes `latest_publication` and `permissions.retry_publish`; schedule JSON includes `social_account_id`. Details: [workflow.md](workflow.md) and [publishing.md](publishing.md).
 
 ## Social accounts and OAuth (Phase 07)
 | Method | Path | Body | Notes |
