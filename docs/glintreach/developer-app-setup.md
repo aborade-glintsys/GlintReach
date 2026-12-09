@@ -1,6 +1,6 @@
 # GlintReach Social Developer App Setup Guide
 
-This guide explains how an installation administrator creates Developer Apps on **LinkedIn**, **Meta (Facebook Pages & Instagram Business)**, **X**, and **TikTok**, and configures them in Chatwoot **Super Admin → Installation Config**.
+This guide explains how an installation administrator creates Developer Apps on **LinkedIn**, **Meta (Facebook Pages & Instagram Business)**, **X**, and **TikTok**, and configures them in Chatwoot **Super Admin → Settings → GlintReach** (`/super_admin/app_config?config=glint_reach`).
 
 > **How it works:** You create **one** Developer App per platform for your entire Chatwoot installation. End users in any Chatwoot account then simply click **Connect** under **GlintReach → Social Accounts** and authorize their own social profiles—their tokens and data remain strictly isolated per account.
 

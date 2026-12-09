@@ -710,6 +710,7 @@
 - name: GLINT_REACH_LINKEDIN_CLIENT_SECRET
   display_title: 'GlintReach LinkedIn Client Secret'
   value:
+  type: 'secret'
   locked: false
   description: 'OAuth 2.0 Client Secret from the LinkedIn Developer Portal'
 - name: GLINT_REACH_META_APP_ID
@@ -720,6 +721,7 @@
 - name: GLINT_REACH_META_APP_SECRET
   display_title: 'GlintReach Meta App Secret'
   value:
+  type: 'secret'
   locked: false
   description: 'Meta Developer App Secret used for Facebook Pages and Instagram Business OAuth and webhook verification'
 - name: GLINT_REACH_X_CLIENT_ID
@@ -730,6 +732,7 @@
 - name: GLINT_REACH_X_CLIENT_SECRET
   display_title: 'GlintReach X Client Secret'
   value:
+  type: 'secret'
   locked: false
   description: 'OAuth 2.0 Client Secret from the X Developer Portal'
 - name: GLINT_REACH_TIKTOK_CLIENT_KEY
@@ -740,6 +743,7 @@
 - name: GLINT_REACH_TIKTOK_CLIENT_SECRET
   display_title: 'GlintReach TikTok Client Secret'
   value:
+  type: 'secret'
   locked: false
   description: 'Client Secret from the TikTok for Developers Portal'
   type: secret
