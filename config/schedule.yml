@@ -92,3 +92,27 @@ remove_orphan_conversations_job:
   cron: '0 */12 * * *'
   class: 'Internal::RemoveOrphanConversationsJob'
   queue: housekeeping
+
+# executed every minute; claims due GlintReach schedules (state is in Postgres, safe to rerun)
+glint_reach_dispatch_due_schedules_job:
+  cron: '* * * * *'
+  class: 'GlintReach::DispatchDueSchedulesJob'
+  queue: scheduled_jobs
+
+# executed daily at 03:00 UTC; expires/verifies GlintReach social tokens and cleans up OAuth states
+glint_reach_verify_social_accounts_job:
+  cron: '0 3 * * *'
+  class: 'GlintReach::VerifySocialAccountsJob'
+  queue: scheduled_jobs
+
+# executed daily at 04:00 UTC; captures idempotent daily metric snapshots for published GlintReach posts
+glint_reach_sync_metrics_job:
+  cron: '0 4 * * *'
+  class: 'GlintReach::SyncMetricsJob'
+  queue: scheduled_jobs
+
+# executed every 10 minutes; pulls social comments/interactions for GlintReach accounts with sync enabled
+glint_reach_sync_interactions_job:
+  cron: '*/10 * * * *'
+  class: 'GlintReach::SyncInteractionsJob'
+  queue: scheduled_jobs

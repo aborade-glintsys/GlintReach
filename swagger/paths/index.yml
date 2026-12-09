@@ -886,3 +886,175 @@
     $ref: ./application/campaigns/update.yml
   delete:
     $ref: ./application/campaigns/delete.yml
+
+# GlintReach
+/api/v1/accounts/{account_id}/glint_reach/brand_profile:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+  get:
+    $ref: ./application/glint_reach/brand_profile_show.yml
+  put:
+    $ref: ./application/glint_reach/brand_profile_update.yml
+/api/v1/accounts/{account_id}/glint_reach/campaigns:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+  get:
+    $ref: ./application/glint_reach/campaigns_index.yml
+  post:
+    $ref: ./application/glint_reach/campaigns_create.yml
+/api/v1/accounts/{account_id}/glint_reach/campaigns/{id}:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+  get:
+    $ref: ./application/glint_reach/campaigns_show.yml
+  patch:
+    $ref: ./application/glint_reach/campaigns_update.yml
+  delete:
+    $ref: ./application/glint_reach/campaigns_delete.yml
+/api/v1/accounts/{account_id}/glint_reach/campaigns/{id}/transition:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+  post:
+    $ref: ./application/glint_reach/campaigns_transition.yml
+/api/v1/accounts/{account_id}/glint_reach/campaigns/{campaign_id}/content_items:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+  post:
+    $ref: ./application/glint_reach/content_items_create.yml
+/api/v1/accounts/{account_id}/glint_reach/campaigns/{campaign_id}/content_items/{id}:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+  patch:
+    $ref: ./application/glint_reach/content_items_update.yml
+  delete:
+    $ref: ./application/glint_reach/content_items_delete.yml
+/api/v1/accounts/{account_id}/glint_reach/campaigns/{campaign_id}/content_items/{id}/transition:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+  post:
+    $ref: ./application/glint_reach/content_items_transition.yml
+/api/v1/accounts/{account_id}/glint_reach/campaigns/{campaign_id}/content_items/{content_item_id}/variants:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+  post:
+    $ref: ./application/glint_reach/variants_create.yml
+/api/v1/accounts/{account_id}/glint_reach/campaigns/{campaign_id}/content_items/{content_item_id}/variants/{id}:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+  patch:
+    $ref: ./application/glint_reach/variants_update.yml
+  delete:
+    $ref: ./application/glint_reach/variants_delete.yml
+/api/v1/accounts/{account_id}/glint_reach/campaigns/{campaign_id}/content_items/{content_item_id}/variants/{id}/transition:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+  post:
+    $ref: ./application/glint_reach/variants_transition.yml
+/api/v1/accounts/{account_id}/glint_reach/campaigns/{campaign_id}/generations:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+  get:
+    $ref: ./application/glint_reach/generations_index.yml
+  post:
+    $ref: ./application/glint_reach/generations_create.yml
+/api/v1/accounts/{account_id}/glint_reach/generations/{id}:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+  get:
+    $ref: ./application/glint_reach/generations_show.yml
+/api/v1/accounts/{account_id}/glint_reach/campaigns/{campaign_id}/assets:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+  get:
+    $ref: ./application/glint_reach/assets_index.yml
+  post:
+    $ref: ./application/glint_reach/assets_create.yml
+/api/v1/accounts/{account_id}/glint_reach/campaigns/{campaign_id}/assets/{id}:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+  get:
+    $ref: ./application/glint_reach/assets_show.yml
+  patch:
+    $ref: ./application/glint_reach/assets_update.yml
+  delete:
+    $ref: ./application/glint_reach/assets_delete.yml
+/api/v1/accounts/{account_id}/glint_reach/campaigns/{campaign_id}/content_items/{content_item_id}/variants/{variant_id}/assets:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+  put:
+    $ref: ./application/glint_reach/variant_assets_update.yml
+/api/v1/accounts/{account_id}/glint_reach/campaigns/{campaign_id}/content_items/{content_item_id}/variants/{id}/submit:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+  post:
+    $ref: ./application/glint_reach/variants_submit.yml
+/api/v1/accounts/{account_id}/glint_reach/campaigns/{campaign_id}/content_items/{content_item_id}/variants/{id}/withdraw:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+  post:
+    $ref: ./application/glint_reach/variants_withdraw.yml
+/api/v1/accounts/{account_id}/glint_reach/campaigns/{campaign_id}/content_items/{content_item_id}/variants/{id}/review:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+  post:
+    $ref: ./application/glint_reach/variants_review.yml
+/api/v1/accounts/{account_id}/glint_reach/campaigns/{campaign_id}/content_items/{content_item_id}/variants/{id}/reopen:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+  post:
+    $ref: ./application/glint_reach/variants_reopen.yml
+/api/v1/accounts/{account_id}/glint_reach/campaigns/{campaign_id}/content_items/{content_item_id}/variants/{id}/schedule:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+  post:
+    $ref: ./application/glint_reach/variants_schedule.yml
+/api/v1/accounts/{account_id}/glint_reach/campaigns/{campaign_id}/content_items/{content_item_id}/variants/{id}/cancel_schedule:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+  post:
+    $ref: ./application/glint_reach/variants_cancel_schedule.yml
+/api/v1/accounts/{account_id}/glint_reach/campaigns/{campaign_id}/content_items/{content_item_id}/variants/{id}/approvals:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+  get:
+    $ref: ./application/glint_reach/variants_approvals.yml
+/api/v1/accounts/{account_id}/glint_reach/campaigns/{campaign_id}/content_items/{content_item_id}/variants/{id}/retry_publish:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+  post:
+    $ref: ./application/glint_reach/variants_retry_publish.yml
+/api/v1/accounts/{account_id}/glint_reach/campaigns/{campaign_id}/content_items/{content_item_id}/variants/{id}/publications:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+  get:
+    $ref: ./application/glint_reach/variants_publications.yml
+/api/v1/accounts/{account_id}/glint_reach/calendar:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+  get:
+    $ref: ./application/glint_reach/calendar_index.yml
+/api/v1/accounts/{account_id}/glint_reach/approvals:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+  get:
+    $ref: ./application/glint_reach/approvals_index.yml
+/api/v1/accounts/{account_id}/glint_reach/social_providers:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+  get:
+    $ref: ./application/glint_reach/social_providers_index.yml
+/api/v1/accounts/{account_id}/glint_reach/social_accounts:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+  get:
+    $ref: ./application/glint_reach/social_accounts_index.yml
+/api/v1/accounts/{account_id}/glint_reach/social_accounts/authorize:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+  post:
+    $ref: ./application/glint_reach/social_accounts_authorize.yml
+/api/v1/accounts/{account_id}/glint_reach/social_accounts/{id}:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+  delete:
+    $ref: ./application/glint_reach/social_accounts_delete.yml

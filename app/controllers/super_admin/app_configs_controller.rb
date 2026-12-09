@@ -12,6 +12,16 @@ class SuperAdmin::AppConfigsController < SuperAdmin::ApplicationController
     SHOPIFY_PARTNER_ACCESS_TOKEN
     SHOPIFY_PARTNER_API_VERSION
   ].freeze
+  GLINT_REACH_CONFIGS = %w[
+    GLINT_REACH_LINKEDIN_CLIENT_ID
+    GLINT_REACH_LINKEDIN_CLIENT_SECRET
+    GLINT_REACH_META_APP_ID
+    GLINT_REACH_META_APP_SECRET
+    GLINT_REACH_X_CLIENT_ID
+    GLINT_REACH_X_CLIENT_SECRET
+    GLINT_REACH_TIKTOK_CLIENT_KEY
+    GLINT_REACH_TIKTOK_CLIENT_SECRET
+  ].freeze
 
   before_action :set_config
   before_action :allowed_configs
@@ -73,7 +83,8 @@ class SuperAdmin::AppConfigsController < SuperAdmin::ApplicationController
       'notion' => %w[NOTION_CLIENT_ID NOTION_CLIENT_SECRET],
       'google' => %w[GOOGLE_OAUTH_CLIENT_ID GOOGLE_OAUTH_CLIENT_SECRET GOOGLE_OAUTH_REDIRECT_URI ENABLE_GOOGLE_OAUTH_LOGIN],
       'captain' => %w[CAPTAIN_OPEN_AI_API_KEY CAPTAIN_OPEN_AI_MODEL CAPTAIN_OPEN_AI_ENDPOINT
-                      CAPTAIN_OPENROUTER_API_KEY CAPTAIN_OPENROUTER_DECISION_MODEL_ENDPOINT]
+                      CAPTAIN_OPENROUTER_API_KEY CAPTAIN_OPENROUTER_DECISION_MODEL_ENDPOINT],
+      'glint_reach' => GLINT_REACH_CONFIGS
     }
 
     @allowed_configs = mapping.fetch(@config, general_configs)

@@ -7,6 +7,12 @@ import { FEATURE_FLAGS } from 'dashboard/featureFlags';
 import GlintReachAPI from 'dashboard/api/glintReach';
 import Spinner from 'dashboard/components-next/spinner/Spinner.vue';
 import EmptyStateLayout from 'dashboard/components-next/EmptyStateLayout.vue';
+import { useGlintReachBrandProfileStore } from 'dashboard/stores/glintReach/brandProfile';
+import { useGlintReachCampaignsStore } from 'dashboard/stores/glintReach/campaigns';
+import { useGlintReachGenerationsStore } from 'dashboard/stores/glintReach/generations';
+import { useGlintReachAssetsStore } from 'dashboard/stores/glintReach/assets';
+import { useGlintReachCalendarStore } from 'dashboard/stores/glintReach/calendar';
+import { useGlintReachSocialAccountsStore } from 'dashboard/stores/glintReach/socialAccounts';
 
 // The dashboard router only enforces `meta.permissions`, so the feature flag is
 // gated here and re-verified by the server before any child page renders.
@@ -25,6 +31,13 @@ const isEnabled = computed(() =>
 provide('glintReachShell', shell);
 
 const fetchShell = async () => {
+  // Cached GlintReach data belongs to the previous account; drop it.
+  useGlintReachBrandProfileStore().reset();
+  useGlintReachCampaignsStore().reset();
+  useGlintReachGenerationsStore().reset();
+  useGlintReachAssetsStore().reset();
+  useGlintReachCalendarStore().reset();
+  useGlintReachSocialAccountsStore().reset();
   shell.value = null;
   isDenied.value = false;
   if (!isEnabled.value) return;
@@ -59,6 +72,6 @@ watch([isEnabled, () => route.params.accountId], fetchShell, {
     >
       <Spinner />
     </div>
-    <router-view v-else />
+    <router-view v-else :key="route.params.accountId" />
   </div>
 </template>

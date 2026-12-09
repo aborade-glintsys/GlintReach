@@ -1,0 +1,13 @@
+json.id tracking_link.id
+json.campaign_id tracking_link.campaign_id
+json.content_variant_id tracking_link.content_variant_id
+json.publication_id tracking_link.publication_id
+json.token tracking_link.token
+json.short_url tracking_link.short_url
+json.destination_url tracking_link.destination_url
+json.utm_source tracking_link.utm_source
+json.utm_medium tracking_link.utm_medium
+json.utm_campaign tracking_link.utm_campaign
+json.utm_content tracking_link.utm_content
+json.click_count tracking_link.click_count
+json.created_at tracking_link.created_at.to_i

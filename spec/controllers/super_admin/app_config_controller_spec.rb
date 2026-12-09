@@ -95,6 +95,22 @@ RSpec.describe 'Super Admin Application Config API', type: :request do
         expect(flash[:alert]).to be_blank
         expect(GlobalConfig.get('SHOPIFY_PARTNER_API_VERSION')['SHOPIFY_PARTNER_API_VERSION']).to eq('2026-10')
       end
+
+      it 'renders and saves GlintReach social OAuth configuration' do
+        sign_in(super_admin, scope: :super_admin)
+
+        get '/super_admin/app_config?config=glint_reach'
+        expect(response).to have_http_status(:success)
+        expect(response.body).to include('GLINT_REACH_LINKEDIN_CLIENT_ID', 'GLINT_REACH_META_APP_ID',
+                                         'GLINT_REACH_X_CLIENT_ID', 'GLINT_REACH_TIKTOK_CLIENT_KEY')
+
+        post '/super_admin/app_config?config=glint_reach',
+             params: { app_config: { GLINT_REACH_LINKEDIN_CLIENT_ID: 'li-id', GLINT_REACH_META_APP_ID: 'meta-id' } }
+
+        expect(response).to redirect_to(super_admin_app_config_path(config: 'glint_reach'))
+        expect(InstallationConfig.find_by(name: 'GLINT_REACH_LINKEDIN_CLIENT_ID')&.value).to eq('li-id')
+        expect(InstallationConfig.find_by(name: 'GLINT_REACH_META_APP_ID')&.value).to eq('meta-id')
+      end
     end
   end
 end

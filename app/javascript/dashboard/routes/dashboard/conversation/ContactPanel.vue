@@ -25,6 +25,7 @@ import SidebarActionsHeader from 'dashboard/components-next/SidebarActionsHeader
 import LinearIssuesList from 'dashboard/components/widgets/conversation/linear/IssuesList.vue';
 import LinearSetupCTA from 'dashboard/components/widgets/conversation/linear/LinearSetupCTA.vue';
 import StripeCustomer from 'dashboard/components/widgets/conversation/StripeCustomer.vue';
+import GlintReachAttributionPanel from 'dashboard/components/widgets/conversation/GlintReachAttributionPanel.vue';
 
 const props = defineProps({
   conversationId: {
@@ -348,6 +349,19 @@ onMounted(() => {
           </div>
         </template>
       </Draggable>
+      <woot-feature-toggle feature-key="glint_reach">
+        <AccordionItem
+          :title="$t('GLINT_REACH.ATTRIBUTION.PANEL_TITLE')"
+          :is-open="isContactSidebarItemOpen('is_glint_reach_attribution_open')"
+          compact
+          @toggle="
+            value =>
+              toggleSidebarUIState('is_glint_reach_attribution_open', value)
+          "
+        >
+          <GlintReachAttributionPanel :conversation-id="conversationId" />
+        </AccordionItem>
+      </woot-feature-toggle>
     </div>
   </div>
 </template>

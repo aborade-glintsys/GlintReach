@@ -31,6 +31,14 @@
 
 en:
   hello: 'Hello world'
+  activerecord:
+    errors:
+      messages:
+        invalid_transition: 'cannot change from %{from} to %{to}'
+        must_be_after_start: 'must be after the start time'
+        not_account_member: 'must be a member of the account'
+        too_many_items: 'can have at most %{count} items'
+        cta_too_long: 'entries must be at most %{count} characters'
   administrator_notifications:
     captain:
       response_usage_alert:
@@ -90,6 +98,96 @@ en:
   errors:
     glint_reach:
       not_enabled: GlintReach is not enabled for this account
+      campaign_locked: 'Campaign is %{status} and can no longer be edited'
+      invalid_status_filter: Invalid status filter
+      ai:
+        not_configured: AI is not configured. Ask an installation admin to add an OpenAI key in Super Admin → Captain settings.
+        rate_limited: The AI provider is rate limiting requests. Wait a minute and retry.
+        unavailable: The AI provider is temporarily unavailable. Retry in a few minutes.
+        quota_exceeded: The AI provider account has run out of credit. Ask an installation admin to check billing.
+        refused: The AI provider declined this request. Adjust the brief or instruction and retry.
+        invalid_response: The AI returned a response that did not match the expected format. Retry the generation.
+        input_too_large: The brief and brand profile are too long for the AI model. Shorten them and retry.
+        invalid_request: The AI provider rejected the request. Check the AI configuration and retry.
+        campaign_locked: This campaign can no longer be edited, so content cannot be generated.
+        variant_approved: This version is in review, approved or scheduled. Move it back to draft before regenerating or rewriting it.
+        content_item_missing: The content item was not found or is archived.
+        glint_reach_disabled: GlintReach is not enabled for this account.
+        timeout: The generation took too long and was stopped. Retry the generation.
+        unexpected: Something went wrong while generating content. Retry, and contact support if it keeps failing.
+        already_running: A generation for this target is already in progress.
+        instruction_required: Enter an instruction for the rewrite.
+        instruction_too_long: The instruction must be 500 characters or fewer.
+      workflow:
+        content_locked: This version is in review, approved or scheduled. Move it back to draft to change it.
+        body_required: Add post text before submitting for review.
+        invalid_decision: Choose approve or request changes.
+        self_review: You submitted this version, so another administrator must review it.
+        invalid_transition: 'This version is %{from} and cannot move to %{to}.'
+        stale: This version was changed by someone else. Reload and try again.
+        campaign_locked: This campaign is completed or archived, so its content can no longer change.
+        approval_missing: This version needs an approval before it can be scheduled.
+        approval_stale: The content changed after it was approved. Submit it for review again.
+        already_scheduled: This version is already scheduled.
+        dispatch_started: Publishing has already started for this version, so it can no longer be changed.
+        schedule_missing: No active schedule was found for this version.
+        campaign_not_active: Activate the campaign before publishing this version.
+        publisher_unavailable: Publishing is not available for this channel yet.
+        social_account_invalid: Choose a connected, unexpired social account for this channel.
+        social_account_missing: Connect an eligible social account for this channel before publishing.
+        ambiguous_confirmation_required: The last publishing attempt timed out and may already be live. Check the social network first, then confirm to retry.
+      schedule_time:
+        invalid_timezone: Choose a valid time zone.
+        invalid_date: Enter a valid date (YYYY-MM-DD).
+        invalid_time: Enter a valid time (HH:MM, 24-hour).
+        nonexistent_time: That time does not exist in the chosen time zone because of a daylight-saving change. Pick another time.
+        too_soon: 'Schedule at least %{minutes} minutes from now.'
+        too_far: Schedule no more than one year ahead.
+        before_campaign: The time is before the campaign starts.
+        after_campaign: The time is after the campaign ends.
+      dispatch:
+        glint_reach_disabled: GlintReach was turned off for this account before the scheduled time.
+        campaign_not_active: The campaign was not active at the scheduled time.
+        approval_invalid: The approval no longer matches the content, so it was not published.
+        publisher_unavailable: Publishing to social networks is not available yet, so this post was not published.
+        dispatch_timeout: Publishing did not complete after several attempts.
+        social_account_missing: No connected social account was available for this channel at the scheduled time.
+        auth_expired: The social account connection expired or was revoked. Reconnect it and retry.
+        permission_denied: The social account is missing required posting permissions. Reconnect and approve all permissions.
+        validation_error: The post did not meet the social provider's content or media requirements.
+        rate_limited: The social provider rate limited publishing requests. Try again shortly.
+        transient_error: The social provider was temporarily unavailable. Retry when ready.
+        ambiguous_outcome: The request timed out after being sent to the provider, so the post may already be live. Check the provider before retrying.
+        unexpected: An unexpected error occurred while publishing. Check the provider before retrying.
+      calendar:
+        invalid_range: Choose a valid date range of at most 62 days.
+      analytics:
+        invalid_range: Choose a valid time zone and date range of at most 366 days.
+      social:
+        unknown_provider: This social provider is not supported.
+        not_configured: This social provider is not configured. Ask an installation admin to add its OAuth credentials.
+        encryption_required: Active Record Encryption keys must be configured before social accounts can be connected.
+        invalid_frontend_url: FRONTEND_URL is not a valid web origin.
+        invalid_state: The connection request expired or could not be verified. Start again from Social Accounts.
+        access_denied: Authorization was cancelled on the social provider.
+        missing_scopes: 'The provider did not grant all required permissions (%{scopes}). Reconnect and accept all requested permissions.'
+        token_exchange_failed: Could not complete sign-in with the social provider. Try connecting again.
+        refresh_unsupported: This provider does not issue refresh tokens. Reconnect the account before it expires.
+        expired: The connection expired. Reconnect the account to continue.
+        revoked: The provider revoked access for this account. Reconnect it to continue.
+        disconnected: Disconnected by an administrator.
+        provider_unavailable: The social provider is temporarily unavailable. Try again in a few minutes.
+      assets:
+        missing: Choose a file to upload.
+        empty: The file is empty.
+        too_large: 'The file is larger than %{max_mb} MB.'
+        unsupported_type: The file is not a JPEG, PNG, WebP or GIF image. The file contents were checked, not just the name.
+        unreadable: The image could not be read. It may be corrupt.
+        too_small: 'Images must be at least %{min} pixels on each side.'
+        too_big: 'Images must be at most %{max} pixels on each side.'
+        too_many_pixels: 'Images must be at most %{max_mp} megapixels.'
+        too_many_on_variant: 'A channel version can have at most %{max} assets.'
+        not_in_campaign: One or more assets do not belong to this campaign.
     account_saml_settings:
       invalid_certificate: must be a valid X.509 certificate in PEM format
       metadata_url:

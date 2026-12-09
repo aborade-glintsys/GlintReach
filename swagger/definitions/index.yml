@@ -324,3 +324,35 @@ campaign_update_payload:
 
 campaign_whatsapp_template_params:
   $ref: ./request/campaign/whatsapp_template_params.yml
+
+# GlintReach
+glint_reach_brand_profile:
+  $ref: ./resource/glint_reach_brand_profile.yml
+glint_reach_campaign:
+  $ref: ./resource/glint_reach_campaign.yml
+glint_reach_content_item:
+  $ref: ./resource/glint_reach_content_item.yml
+glint_reach_content_variant:
+  $ref: ./resource/glint_reach_content_variant.yml
+glint_reach_generation:
+  $ref: ./resource/glint_reach_generation.yml
+glint_reach_asset:
+  $ref: ./resource/glint_reach_asset.yml
+glint_reach_approval:
+  $ref: ./resource/glint_reach_approval.yml
+glint_reach_schedule:
+  $ref: ./resource/glint_reach_schedule.yml
+glint_reach_social_account:
+  $ref: ./resource/glint_reach_social_account.yml
+glint_reach_publication:
+  $ref: ./resource/glint_reach_publication.yml
+glint_reach_brand_profile_payload:
+  $ref: ./request/glint_reach/brand_profile_payload.yml
+glint_reach_campaign_payload:
+  $ref: ./request/glint_reach/campaign_payload.yml
+glint_reach_content_item_payload:
+  $ref: ./request/glint_reach/content_item_payload.yml
+glint_reach_content_variant_payload:
+  $ref: ./request/glint_reach/content_variant_payload.yml
+glint_reach_generation_payload:
+  $ref: ./request/glint_reach/generation_payload.yml

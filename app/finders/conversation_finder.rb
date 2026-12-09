@@ -68,6 +68,7 @@ class ConversationFinder
     filter_by_labels
     filter_by_query
     filter_by_source_id
+    filter_by_glint_reach_campaign
   end
 
   def set_inboxes
@@ -158,6 +159,14 @@ class ConversationFinder
     return unless params[:labels]
 
     @conversations = @conversations.tagged_with(params[:labels], any: true)
+  end
+
+  def filter_by_glint_reach_campaign
+    return unless params[:glint_reach_campaign_id].present? && current_account.feature_enabled?(:glint_reach)
+
+    @conversations = @conversations.joins('INNER JOIN glint_reach_attributions ON glint_reach_attributions.conversation_id = conversations.id')
+                                   .where(glint_reach_attributions: { account_id: current_account.id,
+                                                                      campaign_id: params[:glint_reach_campaign_id] })
   end
 
   def filter_by_source_id

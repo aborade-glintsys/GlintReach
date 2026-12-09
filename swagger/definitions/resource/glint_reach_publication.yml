@@ -1,0 +1,36 @@
+type: object
+description: Publishing lifecycle record with confirmed external post ID and attempt history. Never contains OAuth tokens.
+properties:
+  id:
+    type: integer
+  provider:
+    type: string
+  status:
+    type: string
+    enum: [queued, publishing, published, failed, ambiguous]
+  attempts:
+    type: integer
+  social_account_id:
+    type: [integer, 'null']
+  schedule_id:
+    type: [integer, 'null']
+  external_post_id:
+    type: [string, 'null']
+  external_post_url:
+    type: [string, 'null']
+  provider_metadata:
+    type: object
+  attempt_history:
+    type: array
+    items:
+      type: object
+  error_code:
+    type: [string, 'null']
+  error_message:
+    type: [string, 'null']
+  last_attempt_at:
+    type: [integer, 'null']
+  published_at:
+    type: [integer, 'null']
+  created_at:
+    type: integer

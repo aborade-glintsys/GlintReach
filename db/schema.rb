@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_10_19_143116) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_08_085000) do
   # These extensions should be enabled to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -521,8 +521,8 @@ ActiveRecord::Schema[7.1].define(version: 2026_10_19_143116) do
     t.integer "status", default: 0, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["account_id"], name: "index_captain_faq_suggestions_on_account_id"
     t.index ["account_id", "assistant_id", "status", "language"], name: "idx_cap_faq_suggestions_on_account_assistant_status_language"
+    t.index ["account_id"], name: "index_captain_faq_suggestions_on_account_id"
     t.index ["assistant_id"], name: "index_captain_faq_suggestions_on_assistant_id"
     t.index ["embedding"], name: "vector_idx_captain_faq_suggestions_embedding", opclass: :vector_cosine_ops, using: :ivfflat
   end
@@ -765,8 +765,8 @@ ActiveRecord::Schema[7.1].define(version: 2026_10_19_143116) do
     t.jsonb "phone_number_health", default: {}, null: false
     t.datetime "phone_number_health_checked_at"
     t.string "phone_number_health_error", limit: 500
-    t.index ["phone_number_health_checked_at"], name: "index_channel_whatsapp_on_phone_number_health_checked_at"
     t.index ["phone_number"], name: "index_channel_whatsapp_on_phone_number", unique: true
+    t.index ["phone_number_health_checked_at"], name: "index_channel_whatsapp_on_phone_number_health_checked_at"
   end
 
   create_table "companies", force: :cascade do |t|
@@ -1102,7 +1102,7 @@ ActiveRecord::Schema[7.1].define(version: 2026_10_19_143116) do
     t.index ["copilot_tool_call_id"], name: "index_copilot_runs_on_copilot_tool_call_id", unique: true
     t.index ["source_run_id"], name: "index_copilot_runs_on_source_run_id"
     t.index ["status"], name: "index_copilot_runs_awaiting_approval", where: "((status)::text = 'awaiting_approval'::text)"
-    t.index ["status"], name: "index_copilot_runs_claimable", where: "((status)::text = ANY ((ARRAY['queued'::character varying, 'running'::character varying])::text[]))"
+    t.index ["status"], name: "index_copilot_runs_claimable", where: "((status)::text = ANY (ARRAY[('queued'::character varying)::text, ('running'::character varying)::text]))"
     t.index ["user_id"], name: "index_copilot_runs_on_user_id"
   end
 
@@ -1291,10 +1291,10 @@ ActiveRecord::Schema[7.1].define(version: 2026_10_19_143116) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "inbox_id"
-    t.index ["account_id", "name", "template_type", "locale"], name: "index_email_templates_on_account_scope", unique: true, where: "(account_id IS NOT NULL) AND (inbox_id IS NULL)"
+    t.index ["account_id", "name", "template_type", "locale"], name: "index_email_templates_on_account_scope", unique: true, where: "((account_id IS NOT NULL) AND (inbox_id IS NULL))"
     t.index ["inbox_id", "name", "template_type", "locale"], name: "index_email_templates_on_inbox_scope", unique: true, where: "(inbox_id IS NOT NULL)"
     t.index ["inbox_id"], name: "index_email_templates_on_inbox_id"
-    t.index ["name", "template_type", "locale"], name: "index_email_templates_on_installation_scope", unique: true, where: "(account_id IS NULL) AND (inbox_id IS NULL)"
+    t.index ["name", "template_type", "locale"], name: "index_email_templates_on_installation_scope", unique: true, where: "((account_id IS NULL) AND (inbox_id IS NULL))"
   end
 
   create_table "folders", force: :cascade do |t|
@@ -1303,6 +1303,313 @@ ActiveRecord::Schema[7.1].define(version: 2026_10_19_143116) do
     t.string "name"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+  end
+
+  create_table "glint_reach_approvals", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "content_variant_id", null: false
+    t.bigint "reviewer_id", null: false
+    t.integer "decision", null: false
+    t.text "feedback"
+    t.string "content_digest", null: false
+    t.datetime "created_at", null: false
+    t.index ["account_id"], name: "index_glint_reach_approvals_on_account_id"
+    t.index ["content_variant_id", "id"], name: "index_glint_reach_approvals_on_content_variant_id_and_id"
+  end
+
+  create_table "glint_reach_assets", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "campaign_id", null: false
+    t.bigint "uploaded_by_id", null: false
+    t.string "filename", null: false
+    t.string "content_type", null: false
+    t.bigint "byte_size", null: false
+    t.integer "width", null: false
+    t.integer "height", null: false
+    t.string "checksum"
+    t.string "alt_text", limit: 1000
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id", "campaign_id"], name: "index_glint_reach_assets_on_account_id_and_campaign_id"
+    t.index ["campaign_id", "created_at"], name: "index_glint_reach_assets_on_campaign_id_and_created_at"
+  end
+
+  create_table "glint_reach_attributions", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "campaign_id", null: false
+    t.bigint "content_variant_id"
+    t.bigint "publication_id"
+    t.bigint "tracking_link_id"
+    t.bigint "conversation_id", null: false
+    t.bigint "contact_id"
+    t.integer "touch_model", default: 0, null: false
+    t.integer "source", null: false
+    t.integer "confidence", null: false
+    t.string "external_event_id"
+    t.jsonb "evidence", default: {}, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id", "campaign_id", "created_at"], name: "index_glint_reach_attributions_on_account_campaign_created"
+    t.index ["account_id", "external_event_id"], name: "index_glint_reach_attributions_unique_external_event", unique: true, where: "(external_event_id IS NOT NULL)"
+    t.index ["conversation_id"], name: "index_glint_reach_attributions_on_conversation_id", unique: true
+  end
+
+  create_table "glint_reach_brand_profiles", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.string "name", null: false
+    t.text "description"
+    t.string "website_url", limit: 2048
+    t.text "products_services"
+    t.text "target_audience"
+    t.text "geographic_market"
+    t.string "preferred_languages", default: [], null: false, array: true
+    t.text "voice_and_tone"
+    t.text "messaging_guidelines"
+    t.text "prohibited_claims"
+    t.string "approved_ctas", default: [], null: false, array: true
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.text "attribution_webhook_secret"
+    t.index ["account_id"], name: "index_glint_reach_brand_profiles_on_account_id", unique: true
+  end
+
+  create_table "glint_reach_campaigns", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "created_by_id", null: false
+    t.string "name", null: false
+    t.integer "objective", null: false
+    t.text "brief"
+    t.text "target_audience"
+    t.integer "status", default: 0, null: false
+    t.datetime "starts_at"
+    t.datetime "ends_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.text "offer"
+    t.text "key_message"
+    t.string "desired_action"
+    t.string "channels", default: [], null: false, array: true
+    t.jsonb "strategy"
+    t.index ["account_id", "status"], name: "index_glint_reach_campaigns_on_account_id_and_status"
+    t.index ["created_by_id"], name: "index_glint_reach_campaigns_on_created_by_id"
+  end
+
+  create_table "glint_reach_content_items", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "campaign_id", null: false
+    t.string "title", null: false
+    t.integer "content_type", null: false
+    t.integer "status", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "generation_id"
+    t.index ["account_id"], name: "index_glint_reach_content_items_on_account_id"
+    t.index ["campaign_id", "status"], name: "index_glint_reach_content_items_on_campaign_id_and_status"
+  end
+
+  create_table "glint_reach_content_variants", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "content_item_id", null: false
+    t.integer "platform", null: false
+    t.text "body"
+    t.string "call_to_action"
+    t.string "hashtags", default: [], null: false, array: true
+    t.integer "status", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "generation_id"
+    t.integer "lock_version", default: 0, null: false
+    t.bigint "submitted_by_id"
+    t.datetime "submitted_at"
+    t.index ["account_id"], name: "index_glint_reach_content_variants_on_account_id"
+    t.index ["content_item_id", "platform"], name: "idx_on_content_item_id_platform_917095f209", unique: true
+  end
+
+  create_table "glint_reach_generations", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "campaign_id", null: false
+    t.bigint "content_item_id"
+    t.bigint "content_variant_id"
+    t.bigint "requested_by_id", null: false
+    t.integer "kind", null: false
+    t.integer "status", default: 0, null: false
+    t.jsonb "options", default: {}, null: false
+    t.jsonb "result", default: {}, null: false
+    t.string "provider"
+    t.string "model"
+    t.integer "input_tokens"
+    t.integer "output_tokens"
+    t.integer "credit_multiplier"
+    t.string "error_code"
+    t.string "error_message", limit: 500
+    t.datetime "started_at"
+    t.datetime "completed_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id", "created_at"], name: "index_glint_reach_generations_on_account_id_and_created_at"
+    t.index ["campaign_id", "status"], name: "index_glint_reach_generations_on_campaign_id_and_status"
+    t.index ["content_item_id"], name: "index_glint_reach_generations_on_content_item_id"
+    t.index ["content_variant_id"], name: "index_glint_reach_generations_on_content_variant_id"
+  end
+
+  create_table "glint_reach_metric_snapshots", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "campaign_id", null: false
+    t.bigint "publication_id", null: false
+    t.bigint "social_account_id"
+    t.string "provider", null: false
+    t.date "bucket_date", null: false
+    t.datetime "captured_at", null: false
+    t.integer "availability", default: 2, null: false
+    t.jsonb "metrics", default: {}, null: false
+    t.string "source_note", limit: 500
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id", "bucket_date"], name: "idx_on_account_id_bucket_date_5bb1472c6e"
+    t.index ["campaign_id", "bucket_date"], name: "idx_on_campaign_id_bucket_date_640506202b"
+    t.index ["publication_id", "bucket_date"], name: "index_glint_reach_metric_snapshots_unique_daily", unique: true
+  end
+
+  create_table "glint_reach_oauth_states", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "user_id", null: false
+    t.string "provider", null: false
+    t.string "state_digest", null: false
+    t.string "browser_nonce_digest", null: false
+    t.text "code_verifier", null: false
+    t.datetime "expires_at", null: false
+    t.datetime "consumed_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["expires_at"], name: "index_glint_reach_oauth_states_on_expires_at"
+    t.index ["state_digest"], name: "index_glint_reach_oauth_states_on_state_digest", unique: true
+  end
+
+  create_table "glint_reach_outcomes", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "campaign_id", null: false
+    t.bigint "conversation_id"
+    t.bigint "attribution_id"
+    t.bigint "recorded_by_id", null: false
+    t.integer "kind", null: false
+    t.string "notes", limit: 1000
+    t.datetime "occurred_at", null: false
+    t.string "external_event_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id", "external_event_id"], name: "index_glint_reach_outcomes_unique_external_event", unique: true, where: "(external_event_id IS NOT NULL)"
+    t.index ["account_id", "occurred_at"], name: "index_glint_reach_outcomes_on_account_id_and_occurred_at"
+    t.index ["campaign_id", "kind"], name: "index_glint_reach_outcomes_on_campaign_id_and_kind"
+  end
+
+  create_table "glint_reach_publications", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "campaign_id", null: false
+    t.bigint "content_variant_id", null: false
+    t.bigint "social_account_id"
+    t.bigint "schedule_id"
+    t.bigint "approval_id"
+    t.bigint "requested_by_id"
+    t.string "provider", null: false
+    t.integer "status", default: 0, null: false
+    t.integer "attempts", default: 0, null: false
+    t.string "external_post_id"
+    t.string "external_post_url"
+    t.jsonb "provider_metadata", default: {}, null: false
+    t.jsonb "attempt_history", default: [], null: false
+    t.string "error_code"
+    t.string "error_message", limit: 500
+    t.datetime "last_attempt_at"
+    t.datetime "published_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.datetime "last_interaction_synced_at"
+    t.index ["account_id", "created_at"], name: "index_glint_reach_publications_on_account_id_and_created_at"
+    t.index ["account_id", "status", "published_at"], name: "index_glint_reach_publications_on_account_status_published"
+    t.index ["content_variant_id", "id"], name: "index_glint_reach_publications_on_content_variant_id_and_id"
+    t.index ["content_variant_id"], name: "index_glint_reach_publications_one_published_per_variant", unique: true, where: "(status = 2)"
+    t.index ["schedule_id"], name: "index_glint_reach_publications_unique_schedule", unique: true, where: "(schedule_id IS NOT NULL)"
+  end
+
+  create_table "glint_reach_schedules", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "content_variant_id", null: false
+    t.bigint "approval_id", null: false
+    t.bigint "scheduled_by_id", null: false
+    t.datetime "scheduled_at", null: false
+    t.string "timezone", null: false
+    t.integer "status", default: 0, null: false
+    t.integer "attempts", default: 0, null: false
+    t.string "error_code"
+    t.string "error_message", limit: 500
+    t.datetime "dispatch_started_at"
+    t.datetime "finished_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "social_account_id"
+    t.index ["account_id", "scheduled_at"], name: "index_glint_reach_schedules_on_account_id_and_scheduled_at"
+    t.index ["content_variant_id"], name: "index_glint_reach_schedules_one_live_per_variant", unique: true, where: "(status = ANY (ARRAY[0, 1]))"
+    t.index ["social_account_id"], name: "index_glint_reach_schedules_on_social_account_id"
+    t.index ["status", "scheduled_at"], name: "index_glint_reach_schedules_on_status_and_scheduled_at"
+  end
+
+  create_table "glint_reach_social_accounts", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "connected_by_id", null: false
+    t.string "provider", null: false
+    t.string "provider_account_id", null: false
+    t.string "provider_account_type", default: "member", null: false
+    t.string "display_name", null: false
+    t.string "profile_url"
+    t.string "avatar_url"
+    t.text "access_token"
+    t.text "refresh_token"
+    t.string "granted_scopes", default: [], null: false, array: true
+    t.datetime "token_expires_at"
+    t.datetime "refresh_expires_at"
+    t.integer "status", default: 0, null: false
+    t.string "last_error_code"
+    t.string "last_error_message", limit: 500
+    t.datetime "last_verified_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "inbox_id"
+    t.boolean "conversation_sync_enabled", default: false, null: false
+    t.datetime "last_interaction_synced_at"
+    t.index ["account_id", "provider", "provider_account_id"], name: "index_glint_reach_social_accounts_unique_identity", unique: true
+    t.index ["account_id", "status"], name: "index_glint_reach_social_accounts_on_account_id_and_status"
+    t.index ["inbox_id"], name: "index_glint_reach_social_accounts_on_inbox_id"
+    t.index ["status", "token_expires_at"], name: "idx_on_status_token_expires_at_d75b05819e"
+  end
+
+  create_table "glint_reach_tracking_links", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "campaign_id", null: false
+    t.bigint "content_variant_id"
+    t.bigint "publication_id"
+    t.bigint "created_by_id", null: false
+    t.string "token", null: false
+    t.string "destination_url", limit: 2048, null: false
+    t.string "utm_source"
+    t.string "utm_medium"
+    t.string "utm_campaign"
+    t.string "utm_content"
+    t.integer "click_count", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id", "campaign_id"], name: "index_glint_reach_tracking_links_on_account_id_and_campaign_id"
+    t.index ["account_id", "utm_campaign"], name: "idx_on_account_id_utm_campaign_b1a7abd8cd"
+    t.index ["token"], name: "index_glint_reach_tracking_links_on_token", unique: true
+  end
+
+  create_table "glint_reach_variant_assets", force: :cascade do |t|
+    t.bigint "content_variant_id", null: false
+    t.bigint "asset_id", null: false
+    t.integer "position", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["asset_id"], name: "index_glint_reach_variant_assets_on_asset_id"
+    t.index ["content_variant_id", "asset_id"], name: "idx_on_content_variant_id_asset_id_aceb8f0109", unique: true
   end
 
   create_table "inbox_assignment_policies", force: :cascade do |t|
@@ -1815,6 +2122,41 @@ ActiveRecord::Schema[7.1].define(version: 2026_10_19_143116) do
   add_foreign_key "conversation_monitor_work_items", "conversations", on_delete: :cascade
   add_foreign_key "conversation_monitors", "accounts", on_delete: :cascade
   add_foreign_key "conversation_monitors", "users", on_delete: :nullify
+  add_foreign_key "glint_reach_approvals", "glint_reach_content_variants", column: "content_variant_id", on_delete: :cascade
+  add_foreign_key "glint_reach_assets", "glint_reach_campaigns", column: "campaign_id", on_delete: :cascade
+  add_foreign_key "glint_reach_attributions", "accounts", on_delete: :cascade
+  add_foreign_key "glint_reach_attributions", "contacts", on_delete: :nullify
+  add_foreign_key "glint_reach_attributions", "conversations", on_delete: :cascade
+  add_foreign_key "glint_reach_attributions", "glint_reach_campaigns", column: "campaign_id", on_delete: :cascade
+  add_foreign_key "glint_reach_attributions", "glint_reach_tracking_links", column: "tracking_link_id", on_delete: :nullify
+  add_foreign_key "glint_reach_content_items", "glint_reach_campaigns", column: "campaign_id", on_delete: :cascade
+  add_foreign_key "glint_reach_content_variants", "glint_reach_content_items", column: "content_item_id", on_delete: :cascade
+  add_foreign_key "glint_reach_generations", "glint_reach_campaigns", column: "campaign_id", on_delete: :cascade
+  add_foreign_key "glint_reach_metric_snapshots", "accounts", on_delete: :cascade
+  add_foreign_key "glint_reach_metric_snapshots", "glint_reach_campaigns", column: "campaign_id", on_delete: :cascade
+  add_foreign_key "glint_reach_metric_snapshots", "glint_reach_publications", column: "publication_id", on_delete: :cascade
+  add_foreign_key "glint_reach_metric_snapshots", "glint_reach_social_accounts", column: "social_account_id", on_delete: :nullify
+  add_foreign_key "glint_reach_oauth_states", "accounts", on_delete: :cascade
+  add_foreign_key "glint_reach_outcomes", "accounts", on_delete: :cascade
+  add_foreign_key "glint_reach_outcomes", "conversations", on_delete: :nullify
+  add_foreign_key "glint_reach_outcomes", "glint_reach_attributions", column: "attribution_id", on_delete: :nullify
+  add_foreign_key "glint_reach_outcomes", "glint_reach_campaigns", column: "campaign_id", on_delete: :cascade
+  add_foreign_key "glint_reach_publications", "glint_reach_approvals", column: "approval_id", on_delete: :nullify
+  add_foreign_key "glint_reach_publications", "glint_reach_campaigns", column: "campaign_id", on_delete: :cascade
+  add_foreign_key "glint_reach_publications", "glint_reach_content_variants", column: "content_variant_id", on_delete: :cascade
+  add_foreign_key "glint_reach_publications", "glint_reach_schedules", column: "schedule_id", on_delete: :nullify
+  add_foreign_key "glint_reach_publications", "glint_reach_social_accounts", column: "social_account_id", on_delete: :nullify
+  add_foreign_key "glint_reach_schedules", "glint_reach_approvals", column: "approval_id", on_delete: :cascade
+  add_foreign_key "glint_reach_schedules", "glint_reach_content_variants", column: "content_variant_id", on_delete: :cascade
+  add_foreign_key "glint_reach_schedules", "glint_reach_social_accounts", column: "social_account_id", on_delete: :nullify
+  add_foreign_key "glint_reach_social_accounts", "accounts", on_delete: :cascade
+  add_foreign_key "glint_reach_social_accounts", "inboxes", on_delete: :nullify
+  add_foreign_key "glint_reach_tracking_links", "accounts", on_delete: :cascade
+  add_foreign_key "glint_reach_tracking_links", "glint_reach_campaigns", column: "campaign_id", on_delete: :cascade
+  add_foreign_key "glint_reach_tracking_links", "glint_reach_content_variants", column: "content_variant_id", on_delete: :nullify
+  add_foreign_key "glint_reach_tracking_links", "glint_reach_publications", column: "publication_id", on_delete: :nullify
+  add_foreign_key "glint_reach_variant_assets", "glint_reach_assets", column: "asset_id", on_delete: :cascade
+  add_foreign_key "glint_reach_variant_assets", "glint_reach_content_variants", column: "content_variant_id", on_delete: :cascade
   add_foreign_key "inboxes", "portals"
   add_foreign_key "user_sessions", "users"
   create_trigger("accounts_after_insert_row_tr", :generated => true, :compatibility => 1).

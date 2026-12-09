@@ -179,6 +179,42 @@ Rails.application.routes.draw do
           end
           namespace :glint_reach do
             resource :shell, only: [:show]
+            resource :brand_profile, only: [:show, :update]
+            resources :generations, only: [:show]
+            resources :calendar, only: [:index], controller: 'calendar'
+            resources :approvals, only: [:index]
+            resources :social_providers, only: [:index]
+            resources :social_accounts, only: [:index, :destroy] do
+              post :authorize, on: :collection, action: :start_oauth
+              patch :conversation_sync, on: :member
+              post :sync_interactions, on: :member
+            end
+            resources :attributions, only: [:index]
+            get 'conversations/:display_id/attribution', to: 'conversation_attributions#show'
+            resource :analytics, only: [:show], controller: 'analytics' do
+              get :export, on: :member
+            end
+            resources :campaigns, only: [:index, :create, :show, :update, :destroy] do
+              post :transition, on: :member
+              resources :generations, only: [:index, :create]
+              resources :assets, only: [:index, :create, :show, :update, :destroy]
+              resources :tracking_links, only: [:index, :create, :destroy]
+              resources :outcomes, only: [:index, :create]
+              resources :content_items, only: [:create, :update, :destroy] do
+                post :transition, on: :member
+                resources :variants, controller: 'content_variants', only: [:create, :update, :destroy] do
+                  member do
+                    post :transition
+                    %w[submit withdraw review reopen schedule cancel_schedule retry_publish].each do |action|
+                      post action, to: "variant_workflows##{action}"
+                    end
+                    get :approvals, to: 'variant_workflows#approvals'
+                    get :publications, to: 'variant_workflows#publications'
+                  end
+                  resource :assets, controller: 'variant_assets', only: [:update]
+                end
+              end
+            end
           end
           resources :campaigns, only: [:index, :create, :show, :update, :destroy] do
             if ChatwootApp.enterprise?
@@ -765,6 +801,10 @@ Rails.application.routes.draw do
   get 'instagram/callback', to: 'instagram/callbacks#show'
   get 'tiktok/callback', to: 'tiktok/callbacks#show'
   get 'notion/callback', to: 'notion/callbacks#show'
+  get 'glint_reach/oauth/:provider/callback', to: 'glint_reach/oauth_callbacks#show'
+  get 'glint_reach/l/:token', to: 'glint_reach/tracking_links#show'
+  post 'glint_reach/webhooks/attribution/:account_id', to: 'glint_reach/attribution_webhooks#create'
+  post 'glint_reach/webhooks/social/:provider', to: 'glint_reach/social_webhooks#create'
   # ----------------------------------------------------------------------
   # Routes for external service verifications
   get '.well-known/assetlinks.json' => 'android_app#assetlinks'

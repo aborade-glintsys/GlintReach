@@ -53,6 +53,12 @@ captain:
   enabled: true
   icon: 'i-woot-captain text-n-violet-9'
   config_key: 'captain'
+glint_reach:
+  name: 'GlintReach'
+  description: 'Configure social OAuth credentials for LinkedIn, Facebook, Instagram, X, and TikTok.'
+  enabled: true
+  icon: 'i-lucide-radio-tower'
+  config_key: 'glint_reach'
 
 # ------- Communication Channels ------- #
 live_chat:
